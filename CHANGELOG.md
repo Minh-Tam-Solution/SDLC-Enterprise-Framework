@@ -14,6 +14,8 @@ history remain readable.
 
 ## Unreleased
 
+- Templates: `templates/project/SPEC-template.md` and `ADR-template.md` carry the `[NEEDS CLARIFICATION: <question> — <who answers>]` marker (at most 5 per document); while one is open the document is not ready for its stage 02 design review. The ADR template gains an «Open questions» section. Source: MTS-DevKit Sprint 2 row R4 (spec-kit `clarify` pattern); its checker `gates/check-design-gap.py` (MTS-DevKit #254) met the kill criterion (≥ 3 real gaps on two repos). The rule text in `design/` and `controls/` follows with R10. Adopter impact: new documents only; no script or rule row changes.
+
 - Engineering authorization contract, follow-up: activation of Medium = 0 humans also needs the enforcement result recorded per repository; the risk floor's two human-owner classes (technical; money and policy) are named generically in the contract, with no person. `tiers.md` (cross-vendor review) and `ai-engineering/context-and-hats.md` (AI review is evidence) now point to the contract instead of restating the verdict and blocking rules. Adopter impact: none; no script or rule row changes.
 
 - `controls/rule-contract.md` §2: one line states that a `REVIEW` check flags by default, but blocks where the engineering authorization contract binds it to merge (the activated Medium-level cross-vendor review); presence and SHA binding stay `MACHINE`. This removes a reading conflict between §2 («flags, does not block») and the contract. Adopter impact: none until a repository activates Medium = 0 humans; no script or rule row changes.
