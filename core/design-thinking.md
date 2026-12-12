@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: whoever decides what to build; developers and agents scoping a feature; anyone running user tests
-**Review by**: 2026-12-26
+**Review by**: 2027-01-23
 
 *Shortens:* the time spent building things nobody uses.
 

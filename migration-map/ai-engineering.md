@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: readers of `archive/` asking where a v6 agent-practice source went; authors harvesting into `ai-engineering/`
-**Review by**: 2026-12-26
+**Review by**: 2027-02-27
 
 Harvest rows whose first live successor is in `ai-engineering/`. Rules, outcome vocabulary and the index of all row files: [`MIGRATION-MAP.md`](../MIGRATION-MAP.md).
 
