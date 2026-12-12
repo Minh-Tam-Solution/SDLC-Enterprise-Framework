@@ -7,7 +7,7 @@ Latest release: v7.1.2-alpha · Main: Unreleased · Release status: ALPHA
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: first-time readers and teams deciding whether to adopt the framework
-**Review by**: 2026-12-26
+**Review by**: 2027-01-23
 
 > Who reads this: anyone deciding whether to adopt the framework, or opening this repo for the first time.
 > When: before anything else. It takes ten minutes; the layout and reading order are at the end of this page.

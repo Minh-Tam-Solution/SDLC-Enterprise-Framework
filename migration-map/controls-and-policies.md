@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: readers of `archive/` asking where a v6 rule, gate or artifact policy went; authors of controls and policies
-**Review by**: 2026-12-26
+**Review by**: 2027-02-20
 
 Harvest rows whose first live successor is in `controls/` or `policies/`, retired sources that contradict a control (the rule they break is named in the row), and the v6 changelog kept as record. Rules, outcome vocabulary and the index of all row files: [`MIGRATION-MAP.md`](../MIGRATION-MAP.md).
 

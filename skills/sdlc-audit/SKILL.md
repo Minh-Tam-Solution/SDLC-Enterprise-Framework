@@ -9,7 +9,7 @@ description: Use to audit a product repo or a policy repo against the SDLC Enter
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents auditing a product or policy repo against SEF; the person who asked for the audit
-**Review by**: 2026-12-26
+**Review by**: 2027-01-30
 
 Paths are relative to the SEF root; find it with the `sdlc-framework` skill ("Find SEF"). No SEF ⇒ stop with `insufficient_evidence`. This skill matches SEF version 7. For a single stage gate use `sdlc-gate-check` instead.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# C21-4 (G4): every class=ADVISORY row in a `## Rule register` table (controls/rule-contract.md; the legacy heading `## Rules v7` is still read until 2026-12-31) must carry a COUNTER + a DEADLINE.
+# C21-4 (G4): every class=ADVISORY row in a `## Rule register` table (controls/rule-contract.md; the legacy heading `## Rules v7` is still read until 8.0.0) must carry a COUNTER + a DEADLINE.
 #   Deadline: token `deadline=YYYY-MM-DD` inside the `burn_case` cell (no extra column).
 #   Counter:  the row's `cmd` prints `count=<n>` on stdout (last occurrence wins).
 #   Burn case: a "kill" gate for an internal tool ran 8 days past its deadline with its deciding metric still
@@ -35,7 +35,7 @@ if [ $SELFTEST = 1 ]; then
   r=$r$(row no-count.sh 'case deadline=2999-01-01')     # 1: cmd prints no count=
   r=$r$(row count0-broken.sh 'case deadline=2000-01-01') # 1: count=0 but cmd exited 1
   bash "$0" --goc "$t/missing" >/dev/null 2>&1; r=$r$?                     # 1: unknown --goc
-  # legacy heading on purpose: `## Rules v7` must still be read until 2026-12-31
+  # legacy heading on purpose: `## Rules v7` must still be read until 8.0.0
   printf '# f\n## Rules v7\n| id | class | cmd | burn_case |\n|---|---|---|---|\n| M | MACHINE | `bash s/count3.sh` | case |\n' > "$t/rules.md"
   o=$(bash "$0" --goc "$t"); r=$r$?                                        # 0: table, no ADVISORY rows
   case $o in *advisory=0*) ;; *) r=${r}x;; esac
