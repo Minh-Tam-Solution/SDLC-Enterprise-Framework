@@ -75,14 +75,14 @@ An agent's report that tests pass is a claim. The evidence is a check-run the ag
   *Why:* absence of a red result is not a green result ([`gates.md`](gates.md), G1).
 - **SHOULD** run required checks on the change as it will land: up to date with the base branch, or through a merge queue that tests the change on top of the latest base and the changes ahead of it. Where «up to date» may be dropped is set by [merge freshness by repo class](#merge-freshness-by-repo-class).
   *Why:* two changes that pass alone can fail together.
-- **MUST** show fail-first evidence for a fix or new behaviour on the irreversible tier, and **SHOULD** elsewhere. CI runs the new or changed test files against the **base source** and expects red, then against the head and expects green; both are check-runs on the full SHAs. A claim written only in the review is not evidence. The base run is classified by what failed (table below).
+- **MUST** show fail-first evidence for a fix or new behaviour on the irreversible tier, and **SHOULD** elsewhere. CI runs the new or changed test files against the **base source** and expects red, then against the head and expects green; both are check-runs on the full SHAs. A claim written only in the review is not evidence. The base run is classified by what failed, test by test (table below). A collection or import error must not mask other tests: every other new or changed test still has to show red on B and green on H.
   *Why:* a test that was never red has not been shown to detect the defect it claims to cover, and a red caused by a broken setup proves nothing about the defect.
 
   | Base result | Meaning | Blocks |
   |---|---|---|
   | the test runs and an assertion fails as expected | fail-first shown | no |
   | the test passes on the base | fail-first not shown | yes on the irreversible tier; flagged elsewhere |
-  | import failure of a module the change adds | allowed **only** when the CI log shows the base failure is an import of a module whose path is absent at B and present at H: label `fail-first N/A: new module` with that path. It never counts as fail-first evidence; the reviewer checks that the module is new and the head run is green. Any other case falls to the next row, and the MUST applies ([`standards/testing.md`](../standards/testing.md#agents-and-tests)) | not by itself |
+  | import failure of a module the change adds | decided **per test**: allowed only for a test whose base failure, in the CI log, is an import of a module whose path is absent at B and present at H. That test gets the label `fail-first N/A: new module` with the path; it never counts as fail-first evidence, and the reviewer checks that the module is new and the head run is green. Any other case falls to the next row, and the MUST applies ([`standards/testing.md`](../standards/testing.md#agents-and-tests)) | not by itself |
   | any other import, build, fixture or infrastructure error | cannot measure (exit `1`) | yes on the irreversible tier; flagged elsewhere |
 
 - **MUST** flag, by machine, a diff that touches test files and lowers the number of collected tests or adds skip, expected-failure or focus markers. The change then needs an independent review and a written reason ([`standards/testing.md`](../standards/testing.md#agents-and-tests)).
@@ -111,7 +111,7 @@ These approvals are **merge authorization** only. Production authorization is a 
 
 | Level | Review tier | The change is | Human approvals at merge |
 |---|---|---|---|
-| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once the repo's declared Low check set is green on the head SHA. The set includes at least the secret scan plus the repo's declared checks; a set missing the secret scan, or missing altogether, is cannot measure (exit `1`) |
+| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once the security review, the secret scan and the repo's declared Low checks are all green on the head SHA. The security review and the secret scan are mandatory whatever the repo declares; a missing one, or a missing declared set, is cannot measure (exit `1`) |
 | **Medium** | reversible | any other reversible change, including additive code behind a flag that can be flipped without review | 0 humans + a cross-vendor review bound to the head SHA, produced by trusted CI (check presence and SHA binding `MACHINE`, absent or skipped blocks; verdict `REVIEW` under the [Rule Contract](rule-contract.md), never `MACHINE`); 1 human until activated, see below |
 | **High** | irreversible | anything in the irreversible tier | 2; where the organisation has only one eligible approver: 1 human + a blocking security review + a review by a model from a different vendor, recorded as an exception on the change |
 
