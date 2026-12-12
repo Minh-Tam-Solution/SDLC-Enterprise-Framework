@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: readers of `archive/`; consuming repos fixing links to moved files
-**Review by**: 2026-12-26
+**Review by**: 2027-02-20
 
 *Shortens:* the search for where an old rule went, and the temptation to rewrite an old document instead of harvesting what is still true in it.
 
@@ -40,7 +40,7 @@ Where each live file of the 7.0.0 layout (`d363387`) went: the layout change of 
 | `05-Templates-Tools/07-Scripts/README.md` | `scripts/README.md` | removed; it only pointed to `scripts/` |
 | `05-Templates-Tools/07-Scripts/kiem-luat-v7.sh` | `scripts/check-rules.sh` | deprecated shim removed; call the successor |
 | `05-Templates-Tools/07-Scripts/kiem-nghiem-phien-ban.sh` | `scripts/check-version-declared.sh` | deprecated shim removed; call the successor |
-| `scripts/check-rules-v7.sh` | `scripts/check-rules.sh` | renamed after 7.0.0-alpha; the table heading is now `## Rule register` (`## Rules v7` read until 2026-12-31) |
+| `scripts/check-rules-v7.sh` | `scripts/check-rules.sh` | renamed after 7.0.0-alpha; the table heading is now `## Rule register` (`## Rules v7` read until 8.0.0) |
 | `.github/workflows/v7-gate.yml` | `.github/workflows/version-declared.yml` | renamed after 7.0.0-alpha |
 | `.github/workflows/v7-rules-gate.yml` | `.github/workflows/rules.yml` | renamed after 7.0.0-alpha |
 | `DEPRECATION-POLICY.md` | `policies/artifact-lifecycle.md` | archived to `archive/by-topic/historical-documents/DEPRECATION-POLICY.md` |

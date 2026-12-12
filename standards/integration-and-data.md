@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: developers and agents building or consuming APIs, events and shared data; reviewers of interface changes
-**Review by**: 2026-12-26
+**Review by**: 2027-01-02
 
 *Shortens:* the time from an interface change to the first consumer that breaks — and the argument, weeks later, about which system's number is right.
 

@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: developers starting a project; whoever plans a sprint or closes a stage
-**Review by**: 2026-12-26
+**Review by**: 2027-01-09
 
 *Shortens:* the argument about what "done" means for a stage, and the search for where a decision was written.
 

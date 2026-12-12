@@ -9,7 +9,7 @@ description: Use when someone asks what the SDLC Enterprise Framework (SEF) requ
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents answering a question about SEF; the other sdlc-* skills, through "Find SEF"
-**Review by**: 2026-12-26
+**Review by**: 2027-01-30
 
 This skill matches SEF version 7. It holds pointers, not rules: every count, name, threshold and exit code is read from the SEF file at the time of the question ([`skills/README.md`](../README.md#what-these-are)).
 

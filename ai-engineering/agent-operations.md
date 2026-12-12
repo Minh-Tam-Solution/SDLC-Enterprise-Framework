@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: framework maintainers
 **Consumer**: people who run agents; leads introducing agent work to a team; maintainers of agent credentials and CI
-**Review by**: 2026-12-26
+**Review by**: 2027-01-09
 
 *Shortens:* the blast radius of an agent that is wrong or misled, the time lost to agents overwriting each other, and the time a lead stays the bottleneck.
 

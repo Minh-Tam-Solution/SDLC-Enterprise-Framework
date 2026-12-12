@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: developers and agents writing or fixing tests; reviewers deciding whether a change is proven
-**Review by**: 2026-12-26
+**Review by**: 2027-01-02
 
 *Shortens:* the time between a defect being written and a test catching it — and the false confidence of a green suite that proves nothing.
 

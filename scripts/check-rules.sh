@@ -4,7 +4,7 @@
 #   holds the live rules table; anything else in the file is reference (no cmd column value).
 #   Table header MUST be |id|class|cmd|burn_case|[run_scope|] — wrong name/order ⇒ misdeclared.
 #   Legacy header |id|lop|lenh|ca_dot|[pham_vi_chay|] (and the legacy headings "## Rules v7" and the Vietnamese "## Lu?t v7")
-#   still ACCEPTED, logs a deprecation notice to stderr, removal 2026-12-31.
+#   still ACCEPTED, logs a deprecation notice to stderr, removal in 8.0.0.
 #   run_scope ∈ FRAMEWORK_REPO · PRODUCT_CI · RUNTIME_PROBE; missing cell/column = FRAMEWORK_REPO,
 #   COUNT ONLY (missing_scope_column). Only rows whose run_scope = --run-scope run (default
 #   FRAMEWORK_REPO) — filtered BEFORE running, so a cmd needing another env doesn't fail here for
@@ -27,7 +27,7 @@
 # Usage: check-rules.sh [--root DIR] [--table FILE] [--run-scope X] [--block] [--l3] [--selftest]
 #   default --table: controls/rule-contract.md (relative to --root).
 #   Legacy flags --goc/--pham-vi/--scope/--pham-vi-chay/--chan still accepted as deprecated
-#   aliases (log to stderr) until 2026-12-31. --pham-vi/--scope used to select a DIRECTORY to
+#   aliases (log to stderr) until 8.0.0. --pham-vi/--scope used to select a DIRECTORY to
 #   scan for tables across many files; that feature is gone (single canonical table file now) —
 #   their value is taken as the --table path instead.
 # This gate's own exit code follows the same convention; --block: 2 if violations+misdeclared>0,
@@ -37,7 +37,7 @@
 set -u
 ROOT_DIR=.; TABLE=controls/rule-contract.md; RUN_SCOPE=FRAMEWORK_REPO; BLOCK=0; L3=0; SELFTEST=0
 label() { echo "result=$1 gate=check-rules reason=$2"; }
-deprecated() { echo "DEPRECATED: $1 (removal 2026-12-31)" >&2; }
+deprecated() { echo "DEPRECATED: $1 (removal in 8.0.0)" >&2; }
 while [ $# -gt 0 ]; do case $1 in
   --root) ROOT_DIR=$2; shift;;
   --goc) deprecated "--goc, use --root"; ROOT_DIR=$2; shift;;
@@ -58,11 +58,11 @@ case $RUN_SCOPE in FRAMEWORK_REPO|PRODUCT_CI|RUNTIME_PROBE) ;;
 scan_table() {
   awk -v f="$1" '
     /^## / {
-      # ponytail: legacy heading matched without its Vietnamese letter so this file stays English-only; goes 2026-12-31.
+      # ponytail: legacy heading matched without its Vietnamese letter so this file stays English-only; goes in 8.0.0.
       legacy_h = ($0 ~ /^## Lu[^[:space:]]+t v7[[:space:]]*$/) || ($0 ~ /^## Rules v7[[:space:]]*$/)
       new_h    = ($0 ~ /^## Rule register[[:space:]]*$/)
       t = legacy_h || new_h
-      if (legacy_h) print "DEPRECATED legacy heading in " f " — rename to \"## Rule register\" (removal 2026-12-31)" > "/dev/stderr"
+      if (legacy_h) print "DEPRECATED legacy heading in " f " — rename to \"## Rule register\" (removal in 8.0.0)" > "/dev/stderr"
       b = 0; next
     }
     !/^\|/ { b = 0; next }
@@ -75,10 +75,10 @@ scan_table() {
         if (hd == "|id|class|cmd|burn_case") { h = 4 }
         else if (hd == "|id|class|cmd|burn_case|run_scope") { h = 5 }
         else if (hd == "|id|lop|lenh|ca_dot") {
-          h = 4; print "DEPRECATED header (lop/lenh/ca_dot) in " f " — rename to class/cmd/burn_case (removal 2026-12-31)" > "/dev/stderr"
+          h = 4; print "DEPRECATED header (lop/lenh/ca_dot) in " f " — rename to class/cmd/burn_case (removal in 8.0.0)" > "/dev/stderr"
         }
         else if (hd == "|id|lop|lenh|ca_dot|pham_vi_chay") {
-          h = 5; print "DEPRECATED header (lop/lenh/ca_dot/pham_vi_chay) in " f " — rename to class/cmd/burn_case/run_scope (removal 2026-12-31)" > "/dev/stderr"
+          h = 5; print "DEPRECATED header (lop/lenh/ca_dot/pham_vi_chay) in " f " — rename to class/cmd/burn_case/run_scope (removal in 8.0.0)" > "/dev/stderr"
         }
         else { h = 0 }
         if (!h) print f "\037__BAD_HEADER__\037" hd "\037\037\037"
