@@ -24,6 +24,7 @@ history remain readable.
 
 - Rule DOC-1 (doc count, ADVISORY, deadline 2026-10-25) removed from the rule register. It was past its deadline with a count above zero, so `check-rules.sh --block` (C21-4) was red on main. Since 2026-09-26 it has had no hard ceiling: the count was a smell nobody acted on. `check-doc-count.sh` stays as a tool. Source: the CEO, 03/11/2026, choice box in the @ceo SCB session (the options were written by @ceo SCB): «B: xoá dòng DOC-1».
 - EXPERIMENT (`controls/experiment-egm-spec-review-and-drift.md`): spec review mode in `sdlc-cross-review` (S1) and advisory rule DOC-3 `scripts/check-doc-cites.sh` (S2), from a study of google/elephant-goldfish-model. Adopter impact: none unless a repo registers DOC-3; nothing blocks.
+- SEF 7.2 PR1 (hygiene, Tier 0): the «doc count» row leaves the `controls/gates.md` catalog and the README self-gating line, since DOC-1 left the register (#69); `check-doc-count.sh` stays as a tool. `controls/experiments-register.md` cites `rule-contract.md` §3 (G4), not §4. `skills/sdlc-framework` routes «Whose approval counts» to the engineering authorization contract first. Adopter impact: none.
 
 ## v7.1.2-alpha — 2026-10-21
 
