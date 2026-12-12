@@ -9,7 +9,7 @@ description: Use when a change needs an independent review — acting as the rev
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents reviewing a change in a fresh context, or preparing one for another reviewer
-**Review by**: 2026-12-26
+**Review by**: 2027-01-30
 
 Paths are relative to the SEF root; find it with the `sdlc-framework` skill ("Find SEF"). No SEF ⇒ stop with `insufficient_evidence`. This skill matches SEF version 7.
 

@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: readers of `archive/` asking where a v6 engineering source went; authors harvesting into `standards/`
-**Review by**: 2026-12-26
+**Review by**: 2027-02-20
 
 Harvest rows whose first live successor is in `standards/`, and retired sources whose topic a standard now owns. Rules, outcome vocabulary and the index of all row files: [`MIGRATION-MAP.md`](../MIGRATION-MAP.md).
 

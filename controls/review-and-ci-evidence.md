@@ -22,6 +22,31 @@ This is the one place SEF states what authorizes a change. Other pages and adopt
 - Who may approve is not decided here; SEF fixes what must be proven and how independent the review must be. The change levels are in [Human approvals by change level](#human-approvals-by-change-level); the claim states and minimum evidence in [`standards/testing.md`](../standards/testing.md#prove-before-claim); who decides at which level in [`standards/collaboration.md`](../standards/collaboration.md#escalation).
 - Merge authorization is not production authorization ([`tiers.md`](tiers.md#merge-and-production-authorization)).
 
+## Revision approval
+
+This is the one revision-approval rule; other pages point here.
+
+- **MUST** count an approval only for the full head SHA it was submitted on, only if it was submitted after that head was pushed, and only if it comes from an eligible approver ([`gates.md`](gates.md#approver-independence)). The review artifact, the CI evidence and the approval name the same SHA, and that SHA is the merge head. A new head voids every approval; there is no carry-over. The code host enforces this (dismiss stale approvals on push; require approval of the most recent push), and tooling also checks each approval's `submitted_at` against the latest push event of that head. A missing timestamp or missing push evidence blocks the merge.
+  *Why:* otherwise a reviewer approves diff A and diff B is merged. An approval submitted before its head existed was given on other code, even when the host shows it against the new head.
+- **MUST** request a human approval only when the head's other required checks (content checks and the AI reviews) are green on that head. Approval at the head is never its own prerequisite.
+  *Why:* a fix forced by a late red check makes a new head, which voids the approval and costs the approver a second read.
+
+### Merge freshness by repo class
+
+«Require the branch to be up to date» turns every sibling merge into a new head, and a new head voids every approval. That is right where the base can change what the diff does, and churn where it cannot. A repo's class is declared with its tier (`projects.yaml`, [`adoption`](../adoption/adoption.md)), never by the PR.
+
+| Repo class and change | Up to date before merge | After a branch update |
+|---|---|---|
+| a code repo; or a change touching a [risk-floor](risk-floor-paths.md) path, in any repo | required | approval again, because the head is new. The churn is accepted: the base can change what the diff does |
+| a docs or governance repo that squash-merges, for content off the floor | not required, once the precondition below holds | a branch update is not required, so the approved head H need not change. If H changes for any reason, including an update, a fresh approval is needed ([Revision approval](#revision-approval)) |
+
+- **MUST**, before «up to date» is dropped, switch the repo's ruleset to **squash-only** merges. This changes a gate file and is approved like one. Until the ruleset shows squash-only, «up to date» stays required, and the post-merge check refuses any merge commit with more than one parent.
+- **MUST** record three SHAs: **H**, recorded at approval; **B**, the main SHA taken from the atomic merge event (the merge tool's or the host's record of that merge); **M**, the squash commit, recorded after the merge. B is never inferred from M. The record is `{H, B, M, result}`.
+- **MUST** check after the merge, for squash merges only: `M~1 == B`; `tree(M) == tree(merge-of(B, H))`, the expected tree computed from B and H (for example `git merge-tree --write-tree B H`); and CI green on M. A conflict, or no recorded B, fails the check. Tree equality proves that the integration result equals the reviewed change applied to B; it says nothing about a merge commit, which the precondition above refuses.
+- **MUST** undo a failed check by reverting M through a PR under the same rules (approval at its head, the same checks), never by a push to main. The change returns to review.
+- *Accepted cost:* a content interaction between two separately approved texts is caught after the merge, not before. The tree check proves the content is what was reviewed; it does not prove that two texts read well together.
+  *Why:* on content PRs, re-approval after a branch update was the main source of approval churn, and it bought nothing the tree check does not prove.
+
 ## Review tiers by reversibility
 
 Two review tiers per change, decided by what a mistake would cost to undo:
@@ -35,8 +60,6 @@ Two review tiers per change, decided by what a mistake would cost to undo:
   *Why:* a self-declared tier is set by the party with the most reason to set it low; a path cannot be talked down.
 - **MUST** treat an unclassifiable diff (the classifier failed, a path list is missing) as irreversible and report "cannot measure".
   *Why:* a classifier that fails open sends the riskiest changes down the cheapest lane ([`gates.md`](gates.md), G2).
-- **MUST** bind every approval to the exact head SHA it was given on. A new commit voids it; the code host enforces this (dismiss stale approvals on push; require approval of the most recent push).
-  *Why:* otherwise a reviewer approves diff A and diff B is merged.
 - **MAY** approve reversible changes in a batch, but **MUST** record the approval per change at its own head SHA. Irreversible changes **MUST NOT** be batch-approved.
   *Why:* batching saves reviewer time where a revert is cheap; a per-change record keeps each merge traceable to a decision on the code that was merged.
 - **SHOULD** measure the time each change waits for approval, per tier ([`ai-engineering/agent-operations.md`](../ai-engineering/agent-operations.md#observability)).
@@ -50,10 +73,18 @@ An agent's report that tests pass is a claim. The evidence is a check-run the ag
   *Why:* a pass belongs to a commit, not to a pull request; matching on a short or stale SHA accepts tests of different code.
 - **MUST** treat a required check that is missing, pending or skipped as "cannot measure", never as a pass.
   *Why:* absence of a red result is not a green result ([`gates.md`](gates.md), G1).
-- **SHOULD** run required checks on the change as it will land: up to date with the base branch, or through a merge queue that tests the change on top of the latest base and the changes ahead of it.
+- **SHOULD** run required checks on the change as it will land: up to date with the base branch, or through a merge queue that tests the change on top of the latest base and the changes ahead of it. Where «up to date» may be dropped is set by [merge freshness by repo class](#merge-freshness-by-repo-class).
   *Why:* two changes that pass alone can fail together.
-- **MUST** show fail-first evidence for a fix or new behaviour on the irreversible tier, and **SHOULD** elsewhere: the new or changed test runs red against the base code and green against the head, both runs recorded in CI or the review.
-  *Why:* a test that was never red has not been shown to detect the defect it claims to cover.
+- **MUST** show fail-first evidence for a fix or new behaviour on the irreversible tier, and **SHOULD** elsewhere. CI runs the new or changed test files against the **base source** and expects red, then against the head and expects green; both are check-runs on the full SHAs. A claim written only in the review is not evidence. The base run is classified by what failed, test by test (table below). A collection or import error must not mask other tests: every other new or changed test still has to show red on B and green on H.
+  *Why:* a test that was never red has not been shown to detect the defect it claims to cover, and a red caused by a broken setup proves nothing about the defect.
+
+  | Base result | Meaning | Blocks |
+  |---|---|---|
+  | the test runs and an assertion fails as expected | fail-first shown | no |
+  | the test passes on the base | fail-first not shown | yes on the irreversible tier; flagged elsewhere |
+  | import failure of a module the change adds | decided **per test**: allowed only for a test whose base failure, in the CI log, is an import of a module whose path is absent at B and present at H. That test gets the label `fail-first N/A: new module` with the path; it never counts as fail-first evidence, and the reviewer checks that the module is new and the head run is green. Any other case falls to the next row, and the MUST applies ([`standards/testing.md`](../standards/testing.md#agents-and-tests)) | not by itself |
+  | any other import, build, fixture or infrastructure error | cannot measure (exit `1`) | yes on the irreversible tier; flagged elsewhere |
+
 - **MUST** flag, by machine, a diff that touches test files and lowers the number of collected tests or adds skip, expected-failure or focus markers. The change then needs an independent review and a written reason ([`standards/testing.md`](../standards/testing.md#agents-and-tests)).
   *Why:* agents optimise for a passing run; removing the test that fails is the cheapest way to get one.
 
@@ -80,7 +111,7 @@ These approvals are **merge authorization** only. Production authorization is a 
 
 | Level | Review tier | The change is | Human approvals at merge |
 |---|---|---|---|
-| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once required automated checks and the security review are green on the head SHA |
+| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once a security check from the repo's declared set (at least the secret scan, plus SAST where the language has one) and the repo's other declared checks are all green on the head SHA. A missing secret scan, a missing SAST where the language has one, or a missing declared set is cannot measure (exit `1`) |
 | **Medium** | reversible | any other reversible change, including additive code behind a flag that can be flipped without review | 0 humans + a cross-vendor review bound to the head SHA, produced by trusted CI (check presence and SHA binding `MACHINE`, absent or skipped blocks; verdict `REVIEW` under the [Rule Contract](rule-contract.md), never `MACHINE`); 1 human until activated, see below |
 | **High** | irreversible | anything in the irreversible tier | 2; where the organisation has only one independent human (neither the author nor the operator): that human + a blocking security check + a review by a model from another model family, recorded as an exception on the change. For this case the cross-family evidence (the resolved family recorded by CI in the check-run) is **required, not advisory**: missing ⇒ the merge blocks. With no independent human, the change merges only under a valid [recorded independence exception](risk-floor-paths.md#recorded-independence-exception) whose scope covers it; otherwise it fails closed and does not merge. The blocking security check applies in every case |
 
@@ -90,8 +121,7 @@ These approvals are **merge authorization** only. Production authorization is a 
 - **Model family.** Where a review must come from another vendor or model, independence is judged by model family: the model behind any alias, router or reseller. Two aliases of one family are one reviewer. With no reviewer from another family, the change stays pending; its level is never lowered to fit.
 - **MUST** start strict and loosen a level only with measured evidence from the metrics above (a period of baseline numbers, the guardrails flat). Loosening is a recorded decision.
 - **MUST NOT** count an agent's approval as a human approval, whatever account it uses ([`gates.md`](gates.md#approver-independence)).
-- **MUST** bind every approval to a specific commit. A new commit needs re-approval, unless the change's diff (base..head) is byte-identical to the approved one and the merge tree is clean; then the approval may carry over, recorded by machine.
-  *Why:* a rebase that changes nothing should not cost a person's time; anything else is a different change.
+- Approvals bind to the head as stated in [Revision approval](#revision-approval): a new head needs a new approval, and nothing carries over. A branch update in a docs or governance repo is handled by [merge freshness by repo class](#merge-freshness-by-repo-class).
 
 ### Content changes
 
@@ -132,7 +162,7 @@ An extension beyond the source below, which lists automatic tightening as not ye
 
 - [ ] The review level comes from the change's paths, not from the author.
 - [ ] Human approvals match the level; no agent approval counted as human.
-- [ ] Approvals are on the current head SHA, or carried over only for a byte-identical diff with a clean merge tree.
+- [ ] Every approval is on the current full head SHA and was submitted after that head was pushed; nothing is carried over ([Revision approval](#revision-approval)).
 - [ ] Findings are labelled Important / Nit / Pre-existing; only Important blocks; every thread closed with a reason.
 - [ ] At most 3 rounds; after round 2 only the new diff is reviewed.
 - [ ] Approvals per change, wait time, revert rate and incident rate are recorded per level.
@@ -145,9 +175,9 @@ Each enters at `ADVISORY` through [`practices/lessons-to-rules.md`](../practices
 | Candidate | Command idea |
 |---|---|
 | review tier from paths | classify the diff's paths against the declared path classes; unknown ⇒ irreversible, exit `1` |
-| approval on head | the latest approval by an eligible approver was given on the current full head SHA |
+| approval on head | the latest approval by an eligible approver was given on the current full head SHA, and its `submitted_at` is after that head was pushed |
 | check on head | every required check-run for the full head SHA is `success`; missing or pending ⇒ exit `1` |
-| fail-first | run the changed tests on base (expect red) and on head (expect green) |
+| fail-first | run the changed test files against the base source (expect an assertion red) and on head (expect green); classify the base result as in [CI is the oracle](#ci-is-the-oracle) |
 | test count | collected tests on head ≥ on base, and no new skip or focus markers, unless the change carries an independent review |
 | review level | Low / Medium / High from paths; human approvals on the head SHA ≥ the level's count |
 | review metrics | approvals, comments and wait time per change, revert and incident rate, per level |
