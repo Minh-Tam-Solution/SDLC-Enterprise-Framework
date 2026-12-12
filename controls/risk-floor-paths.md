@@ -42,10 +42,30 @@ It does not remove any of the paths above.
 ## Rule
 
 A diff touching any path on the floor needs human review by an approver who is not the author
-or the author's operator ([`gates`](gates.md)), plus independent re-derivation of any headline
+or the author's operator ([`gates`](gates.md#approver-independence)), plus independent re-derivation of any headline
 number in it. A model review may add evidence, never replace that human: the change-level
 contract is in [`review-and-ci-evidence.md`](review-and-ci-evidence.md#engineering-authorization-contract). This floor sits **below** model routing: routing decides who does the work; the
 floor decides the minimum verification the work gets.
+
+In a solo organization that human is a **named outside approver**, declared in the governance
+record. No solo equivalent and no AI review replaces this human ([`tiers`](tiers.md#solo-vs-small-team-is-a-measured-state)).
+
+## Recorded independence exception
+
+When the only available floor approver is also the operator, the organization **MAY** declare an
+exception. It is **never** counted as compliance with the floor: it is reduced independence,
+accepted with its residual risk.
+
+- **Declared** in the governance record, with its owner, scope (repositories and floor classes),
+  expiry and residual risk. Names and deadlines live there, never in SEF.
+- **Before merge, all of:** the approval at the head SHA ([`review-and-ci-evidence.md`](review-and-ci-evidence.md)),
+  and two AI review passes from **different model families**, both bound to that head.
+- **After merge:** a named second human reviews every floor change within a declared deadline. This
+  is a detective control, not independence.
+- **Marked on each use:** `independence: reduced (exception <id>)` on the change, so uses can be counted.
+- **Ends** at its expiry, and on the reversal conditions the declaration names (for example a floor
+  incident traced to a marked change, or a missed post-merge review). From then on, floor changes
+  need an independent human before merge.
 
 ## Not in scope
 

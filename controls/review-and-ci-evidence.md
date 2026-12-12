@@ -82,15 +82,26 @@ These approvals are **merge authorization** only. Production authorization is a 
 |---|---|---|---|
 | **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once required automated checks and the security review are green on the head SHA |
 | **Medium** | reversible | any other reversible change, including additive code behind a flag that can be flipped without review | 0 humans + a cross-vendor review bound to the head SHA, produced by trusted CI (check presence and SHA binding `MACHINE`, absent or skipped blocks; verdict `REVIEW` under the [Rule Contract](rule-contract.md), never `MACHINE`); 1 human until activated, see below |
-| **High** | irreversible | anything in the irreversible tier | 2; where the organisation has only one eligible approver: 1 human + a blocking security review + a review by a model from a different vendor, recorded as an exception on the change |
+| **High** | irreversible | anything in the irreversible tier | 2; where the organisation has only one independent human (neither the author nor the operator): that human + a blocking security check + a review by a model from another model family, recorded as an exception on the change. With no independent human, see the [recorded independence exception](risk-floor-paths.md#recorded-independence-exception) |
 
 - **Activation condition for Medium = 0 humans.** It stays off in a repository until the code host enforces it, its negative tests have passed, and the result is recorded for that repository: the review cannot be produced or spoofed by the change; a skipped, neutral or errored review does not satisfy it; a risk-floor change still needs a human code owner; a verdict other than pass (blocking findings, `insufficient_evidence`, or an error) blocks the merge, and the author or the merging agent may not override it. Only a new head with a new review clears it, or a human approval at that head (the change then counts as human-approved). Until then Medium keeps 1 human approval. Low, and High with the risk floor (a human code owner), are unchanged.
 - **The risk floor keeps a human code owner, in two classes.** The *technical floor* (authentication, migrations, CI definitions, hooks and policy, deploy, environment) and the *money and policy floor* (the files that grant exceptions or decide who approves, and money paths). SEF fixes that each class needs a human code owner who is not the author; which people sit in each class is declared by the active governance decision and generated into the repo's code-owner file, never written here or by hand ([`risk-floor-paths.md`](risk-floor-paths.md)).
   *Why:* a review is only a control if the change cannot write it and its absence blocks the merge; a model's verdict is judgment, so it never stands alone on the risk floor.
+- **Model family.** Where a review must come from another vendor or model, independence is judged by model family: the model behind any alias, router or reseller. Two aliases of one family are one reviewer. With no reviewer from another family, the change stays pending; its level is never lowered to fit.
 - **MUST** start strict and loosen a level only with measured evidence from the metrics above (a period of baseline numbers, the guardrails flat). Loosening is a recorded decision.
 - **MUST NOT** count an agent's approval as a human approval, whatever account it uses ([`gates.md`](gates.md#approver-independence)).
 - **MUST** bind every approval to a specific commit. A new commit needs re-approval, unless the change's diff (base..head) is byte-identical to the approved one and the merge tree is clean; then the approval may carry over, recorded by machine.
   *Why:* a rebase that changes nothing should not cost a person's time; anything else is a different change.
+
+### Content changes
+
+Policy, SOP and register text: a word can change who may do what, so such text is not «docs» in the Low row above.
+
+- **MUST** compute the class **server-side** from the diff. **Mechanical** means the machine proves the diff is whitespace, links, renames or formatting only; anything it cannot prove is content.
+- **MUST** give content one review by a different role, in a fresh context.
+- **MUST** treat text that grants approval or authorization as High; the risk floor applies.
+- The author may raise the class, never lower it.
+  *Why:* an author-declared «mechanical» edit is set by the party with the most reason to set it low, and a rule rewritten in prose changes behaviour as surely as code.
 
 ## Converging a review
 

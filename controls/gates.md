@@ -77,7 +77,7 @@ Known debt goes into a skip file with `expiry` and `owner`. The gate blocks **ne
 
 ## Approver independence
 
-An approval counts only if the reviewer is neither the PR author nor the person who operates the author. Agents open PRs under bot identities, so `reviewer ≠ author` alone lets a person approve their own agent's work. The approvers file maps each agent identity to its operator (`bot:<bot-login> operated_by=<human-login>`); a listed bot with no operator is `1` (cannot measure), never a pass. The four identity layers apply ([`adoption`](../adoption/adoption.md)): authority comes from the authenticated actor the code host reports, and the operator mapping lives in the protected approvers file, read from the PR's base commit — never from commit trailers or from the PR under review.
+An approval counts only if the reviewer is neither the PR author nor the person who operates the author. The **operator** is the human who prompted or launched the session that produced the change; where one agent identity serves several people, the operator is recorded for each execution, not only per identity. Agents open PRs under bot identities, so `reviewer ≠ author` alone lets a person approve their own agent's work. The approvers file maps each agent identity to its operator (`bot:<bot-login> operated_by=<human-login>`); a listed bot with no operator is `1` (cannot measure), never a pass. The four identity layers apply ([`adoption`](../adoption/adoption.md)): authority comes from the authenticated actor the code host reports, and the operator mapping lives in the protected approvers file, read from the PR's base commit — never from commit trailers or from the PR under review.
 
 ## Break-glass
 
