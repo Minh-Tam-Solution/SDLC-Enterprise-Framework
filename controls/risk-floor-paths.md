@@ -53,11 +53,19 @@ record. No solo equivalent and no AI review replaces this human ([`tiers`](tiers
 ## Recorded independence exception
 
 When the only available floor approver is also the operator, the organization **MAY** declare an
-exception. It is **never** counted as compliance with the floor: it is reduced independence,
-accepted with its residual risk.
+exception. It is a **reduced-independence path, distinct from a compliant approval**, and is
+**never** counted as compliance with the floor; it is accepted with its residual risk.
 
-- **Declared** in the governance record, with its owner, scope (repositories and floor classes),
-  expiry and residual risk. Names and deadlines live there, never in SEF.
+- **Granted in advance** by a named authority, in a protected governance record (on the floor,
+  under a ruleset), with its scope (repositories and floor classes), reason, expiry, residual risk
+  and the evidence it rests on. The authority is someone other than the operator where such a
+  person exists; where the operator is the organization's top authority, the grant is still made
+  in advance and outside any change it covers. Names and deadlines live there, never in SEF.
+- **Never self-granted or self-extended:** a change the exception covers cannot create, widen or
+  extend it. An expired exception, a change outside its scope, or an overdue post-merge review
+  **blocks** the merge.
+- **Accepted only by** the floor's human-approval gate, for paths in its scope. Every other required
+  check (CI on the head, secret scan, security check, AI reviews) still applies unchanged.
 - **Before merge, all of:** the approval at the head SHA ([`review-and-ci-evidence.md`](review-and-ci-evidence.md)),
   and two AI review passes from **different model families**, both bound to that head.
 - **After merge:** a named second human reviews every floor change within a declared deadline. This

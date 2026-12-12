@@ -16,7 +16,7 @@ Paths are relative to the SEF root; find it with the `sdlc-framework` skill ("Fi
 | Question | Read |
 |---|---|
 | What "independent" means at this repo's tier, and how a review is bound to a commit | `controls/tiers.md` "Per-tier controls" |
-| Which lane a review counts in; cross-vendor review | `controls/tiers.md` "Model reviewer lane" · `controls/tiers.md` "Cross-vendor review" |
+| Which lane a review counts in; cross-vendor review | `controls/tiers.md` "Model reviewer lane" · `controls/tiers.md` "Cross-family review" |
 | Why the reviewer must be a fresh context | `ai-engineering/context-and-hats.md` "Reviewer = fresh context" |
 | Who counts as the author (bots and their operators) | `controls/gates.md` "Approver independence" |
 | Data classes, and which lane may read which | `standards/security.md` "Data classes and model access" |
@@ -33,7 +33,7 @@ Say which lane produced the review. A review run in a developer session is not t
 3. **Data classes, before any content moves.** Map every changed path to its class from the policy repo, and check that this lane (this model, or the model you would export to) is authorized for each class, as `standards/security.md` "Data classes and model access" defines. An unclassified path ⇒ ask first. Any path the lane may not read ⇒ `insufficient_evidence` with the abstain reason that section names; list the paths and hand over to a person. Never trim the file out and review the rest as if complete.
 4. **Inputs.** The reviewer gets the diff and the criteria only: the issue or acceptance criteria, the tier, risk-floor paths touched (`controls/risk-floor-paths.md` "Paths that are never downgraded"), and the relevant standards (`standards/security.md`, `standards/testing.md`, `standards/change-and-deployment.md`). Not the author's chat, plan or self-assessment. Bind the review to the exact commit and diff in the fields `controls/tiers.md` "Per-tier controls" names.
    - **Acting as reviewer** (fresh context, e.g. a reviewer subagent): continue to step 5.
-   - **Preparing for another reviewer:** write the inputs to one file (diff, criteria, commit binding, a pointer to the verdict schema), with no secrets, and tell the user where it is. The user chooses the reviewer and sends it; do not call external APIs yourself. Whether another vendor's review counts as cross-vendor: `controls/tiers.md` "Cross-vendor review".
+   - **Preparing for another reviewer:** write the inputs to one file (diff, criteria, commit binding, a pointer to the verdict schema), with no secrets, and tell the user where it is. The user chooses the reviewer and sends it; do not call external APIs yourself. Whether another vendor's review counts as cross-vendor: `controls/tiers.md` "Cross-family review".
 5. **Review.** Check the diff against the criteria. Every finding carries file, line, the claim and its evidence (a quote or a command you ran with its output). On risk-floor paths, also do what `controls/risk-floor-paths.md` "Rule" asks of the review.
 6. **Verdict.** Read `ai-engineering/context-and-hats.md` "Typed verdict" and return exactly that schema — field names, allowed values, severities and the rules that combine them — plus the lane and the commit binding from step 4. Cannot run or see what is needed ⇒ `insufficient_evidence`, never a silent approve.
 
