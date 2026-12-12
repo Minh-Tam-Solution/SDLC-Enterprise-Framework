@@ -111,7 +111,7 @@ These approvals are **merge authorization** only. Production authorization is a 
 
 | Level | Review tier | The change is | Human approvals at merge |
 |---|---|---|---|
-| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once the security review, the secret scan and the repo's declared Low checks are all green on the head SHA. The security review and the secret scan are mandatory whatever the repo declares; a missing one, or a missing declared set, is cannot measure (exit `1`) |
+| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once a security check from the repo's declared set (at least the secret scan, plus SAST where the language has one) and the repo's other declared checks are all green on the head SHA. A missing secret scan, a missing SAST where the language has one, or a missing declared set is cannot measure (exit `1`) |
 | **Medium** | reversible | any other reversible change, including additive code behind a flag that can be flipped without review | 0 humans + a cross-vendor review bound to the head SHA, produced by trusted CI (check presence and SHA binding `MACHINE`, absent or skipped blocks; verdict `REVIEW` under the [Rule Contract](rule-contract.md), never `MACHINE`); 1 human until activated, see below |
 | **High** | irreversible | anything in the irreversible tier | 2; where the organisation has only one eligible approver: 1 human + a blocking security review + a review by a model from a different vendor, recorded as an exception on the change |
 
