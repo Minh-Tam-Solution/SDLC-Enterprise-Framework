@@ -26,7 +26,7 @@ This is the one place SEF states what authorizes a change. Other pages and adopt
 
 This is the one revision-approval rule; other pages point here.
 
-- **MUST** count an approval only for the full head SHA it was submitted on, only if it was submitted after that head was pushed, and only if it comes from an eligible approver ([`gates.md`](gates.md#approver-independence)). The review artifact, the CI evidence and the approval name the same SHA, and that SHA is the merge head. A new head voids every approval; there is no carry-over. The code host enforces this (dismiss stale approvals on push; require approval of the most recent push), and tooling also compares the approval's `submitted_at` with the time the head was pushed.
+- **MUST** count an approval only for the full head SHA it was submitted on, only if it was submitted after that head was pushed, and only if it comes from an eligible approver ([`gates.md`](gates.md#approver-independence)). The review artifact, the CI evidence and the approval name the same SHA, and that SHA is the merge head. A new head voids every approval; there is no carry-over. The code host enforces this (dismiss stale approvals on push; require approval of the most recent push), and tooling also checks each approval's `submitted_at` against the latest push event of that head. A missing timestamp or missing push evidence blocks the merge.
   *Why:* otherwise a reviewer approves diff A and diff B is merged. An approval submitted before its head existed was given on other code, even when the host shows it against the new head.
 - **MUST** request a human approval only when the head's other required checks (content checks and the AI reviews) are green on that head. Approval at the head is never its own prerequisite.
   *Why:* a fix forced by a late red check makes a new head, which voids the approval and costs the approver a second read.
@@ -38,11 +38,11 @@ This is the one revision-approval rule; other pages point here.
 | Repo class and change | Up to date before merge | After a branch update |
 |---|---|---|
 | a code repo; or a change touching a [risk-floor](risk-floor-paths.md) path, in any repo | required | approval again, because the head is new. The churn is accepted: the base can change what the diff does |
-| a docs or governance repo that squash-merges, for content off the floor | not required, once the precondition below holds | no new approval; the post-merge checks below prove the merged content is what was approved |
+| a docs or governance repo that squash-merges, for content off the floor | not required, once the precondition below holds | a branch update is not required, so the approved head H need not change. If H changes for any reason, including an update, a fresh approval is needed ([Revision approval](#revision-approval)) |
 
 - **MUST**, before «up to date» is dropped, switch the repo's ruleset to **squash-only** merges. This changes a gate file and is approved like one. Until the ruleset shows squash-only, «up to date» stays required, and the post-merge check refuses any merge commit with more than one parent.
-- **MUST** record three SHAs with the approval: **H**, the approved head; **B**, the main SHA at the moment of merge, captured by the merge tool or the host's merge event; **M**, the squash commit. The record is `{H, B, M, result}`.
-- **MUST** check after the merge: `M~1 == B`; `tree(M) == tree(merge-of(B, H))`, the expected tree computed from B and H (for example `git merge-tree --write-tree B H`); and CI green on M. A conflict, or no recorded B, fails the check.
+- **MUST** record three SHAs: **H**, recorded at approval; **B**, the main SHA taken from the atomic merge event (the merge tool's or the host's record of that merge); **M**, the squash commit, recorded after the merge. B is never inferred from M. The record is `{H, B, M, result}`.
+- **MUST** check after the merge, for squash merges only: `M~1 == B`; `tree(M) == tree(merge-of(B, H))`, the expected tree computed from B and H (for example `git merge-tree --write-tree B H`); and CI green on M. A conflict, or no recorded B, fails the check. Tree equality proves that the integration result equals the reviewed change applied to B; it says nothing about a merge commit, which the precondition above refuses.
 - **MUST** undo a failed check by reverting M through a PR under the same rules (approval at its head, the same checks), never by a push to main. The change returns to review.
 - *Accepted cost:* a content interaction between two separately approved texts is caught after the merge, not before. The tree check proves the content is what was reviewed; it does not prove that two texts read well together.
   *Why:* on content PRs, re-approval after a branch update was the main source of approval churn, and it bought nothing the tree check does not prove.
@@ -82,7 +82,7 @@ An agent's report that tests pass is a claim. The evidence is a check-run the ag
   |---|---|---|
   | the test runs and an assertion fails as expected | fail-first shown | no |
   | the test passes on the base | fail-first not shown | yes on the irreversible tier; flagged elsewhere |
-  | import failure of a module the change adds (its path is absent at the base and present at the head) | label `fail-first N/A: new module` with that path. It never counts as fail-first evidence; the reviewer checks that the module is new and the head run is green | not by itself |
+  | import failure of a module the change adds | allowed **only** when the CI log shows the base failure is an import of a module whose path is absent at B and present at H: label `fail-first N/A: new module` with that path. It never counts as fail-first evidence; the reviewer checks that the module is new and the head run is green. Any other case falls to the next row, and the MUST applies ([`standards/testing.md`](../standards/testing.md#agents-and-tests)) | not by itself |
   | any other import, build, fixture or infrastructure error | cannot measure (exit `1`) | yes on the irreversible tier; flagged elsewhere |
 
 - **MUST** flag, by machine, a diff that touches test files and lowers the number of collected tests or adds skip, expected-failure or focus markers. The change then needs an independent review and a written reason ([`standards/testing.md`](../standards/testing.md#agents-and-tests)).
@@ -111,7 +111,7 @@ These approvals are **merge authorization** only. Production authorization is a 
 
 | Level | Review tier | The change is | Human approvals at merge |
 |---|---|---|---|
-| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once the repo's declared Low check set is green on the head SHA. The set must be non-empty; an empty or missing set is cannot measure (exit `1`) |
+| **Low** | reversible | docs; internal-only code; additive code behind a flag whose flip is itself a reviewed change | 0, once the repo's declared Low check set is green on the head SHA. The set includes at least the secret scan plus the repo's declared checks; a set missing the secret scan, or missing altogether, is cannot measure (exit `1`) |
 | **Medium** | reversible | any other reversible change, including additive code behind a flag that can be flipped without review | 0 humans + a cross-vendor review bound to the head SHA, produced by trusted CI (check presence and SHA binding `MACHINE`, absent or skipped blocks; verdict `REVIEW` under the [Rule Contract](rule-contract.md), never `MACHINE`); 1 human until activated, see below |
 | **High** | irreversible | anything in the irreversible tier | 2; where the organisation has only one eligible approver: 1 human + a blocking security review + a review by a model from a different vendor, recorded as an exception on the change |
 
