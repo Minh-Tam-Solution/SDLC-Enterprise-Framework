@@ -39,7 +39,7 @@ SEF is the repository `github.com/Minh-Tam-Solution/SDLC-Enterprise-Framework`. 
 | How a gate script must behave: exit codes, last line, self-test | `controls/rule-contract.md` §1 · `controls/gates.md` "Contract" |
 | When a gate may block, and on what measured rate it climbs | `controls/gates.md` "The ladder" · `controls/rule-contract.md` "Entering at MACHINE directly" |
 | What a gate needs before its result counts (these are not the stage gates) | `controls/gates.md` "G1–G4" |
-| Whose approval counts | `controls/gates.md` "Approver independence" · `adoption/adoption.md` "Agent identity" |
+| Whose approval counts | `controls/review-and-ci-evidence.md` "Engineering authorization contract" · `controls/gates.md` "Approver independence" · `adoption/adoption.md` "Agent identity" |
 | How a repo adopts SEF: policy repo, adapters, pinning, CI | `adoption/adoption.md` "Policy repo pattern" |
 | How an incident becomes a rule | `practices/lessons-to-rules.md` "The path" |
 | Whether an artifact should exist at all | `core/constitution.md` "Demand before surface" |

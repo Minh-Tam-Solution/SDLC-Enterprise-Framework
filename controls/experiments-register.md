@@ -19,7 +19,7 @@ MTS-DevKit keeps its own register in `experiments/REGISTER.md` of that repo.
 date **with `count` > 0**, and runs `cmd` only for `FRAMEWORK_REPO` rows. Measured 2026-11-04 at `0d4abdb`:
 `advisory=6 on_time=3 overdue=0 other_scope=3`, `result=pass` — yet **5 of the 6 rows are past their date**
 (C21-5 2026-10-09, MIG-1 and NAME-1 2026-10-26, SKILL-1 2026-10-27, DEC-1 2026-11-02). A past date with `count=0`
-still needs a decision ([`rule-contract.md`](rule-contract.md) §4: promote to `REVIEW` or delete); nothing asks for it.
+still needs a decision ([`rule-contract.md`](rule-contract.md) §3: promote to `REVIEW` or delete); nothing asks for it.
 
 ## Weekly pass (Monday, @cto SCB)
 
