@@ -64,7 +64,6 @@ One line each. Scripts are in [`scripts/`](../scripts/); a "pattern" row describ
 | no version in names | FRAMEWORK_REPO | no version number in a live file or folder name, or in a Markdown heading (anchor); counts, does not block | `scripts/rule-no-version-in-names.sh` |
 | skill citations | FRAMEWORK_REPO | every SEF path, section and link cited under `skills/` exists in the same commit; each skill folder has a `SKILL.md` whose `name` is the folder name and whose `description` is not empty; counts, does not block | `scripts/check-skill-citations.sh` |
 | doc ownership | FRAMEWORK_REPO | every live doc names an Owner, a Consumer and a Review-by date that has not passed; blocks | `scripts/check-doc-ownership.sh` |
-| doc cites | PRODUCT_CI | `file:line` citations in docs point inside the cited file; anchored lines still hold their text; counts, does not block | `scripts/check-doc-cites.sh` |
 | PR approver | PRODUCT_CI | approver login ≠ author and ≠ the author's operator, listed in `.approvers`, approval on the current head SHA | `scripts/check-pr-approver.sh` |
 | adapter drift | PRODUCT_CI | regenerating adapters at the pinned policy ref gives an empty diff | pattern |
 | tier floor | PRODUCT_CI | declared tier ≥ tier derived from evidence ([`tiers`](tiers.md)) | pattern |

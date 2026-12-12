@@ -14,6 +14,8 @@ history remain readable.
 
 ## Unreleased
 
+- EXPERIMENT ended: EGM S1 (spec review mode in `sdlc-cross-review`) and S2 (advisory rule DOC-3, `scripts/check-doc-cites.sh`) are **dropped**: not exercised by their 2026-12-01 review date, no evidence of value (no repo registered DOC-3, no PR used spec review mode). Removed: the experiment file, the skill section, the DOC-3 rule row, the script and their pointers in `controls/gates.md`, `scripts/README.md`, `ai-engineering/context-and-hats.md`, `standards/documentation.md`; `controls/experiments-register.md` logs the decision. The text stays in git history at `0d4abdb`. Adopter impact: the `sdlc-cross-review` skill loses its spec review section; no adopter registered DOC-3.
+
 - Engineering authorization contract, follow-up: activation of Medium = 0 humans also needs the enforcement result recorded per repository; the risk floor's two human-owner classes (technical; money and policy) are named generically in the contract, with no person. `tiers.md` (cross-vendor review) and `ai-engineering/context-and-hats.md` (AI review is evidence) now point to the contract instead of restating the verdict and blocking rules. Adopter impact: none; no script or rule row changes.
 
 - `controls/rule-contract.md` §2: one line states that a `REVIEW` check flags by default, but blocks where the engineering authorization contract binds it to merge (the activated Medium-level cross-vendor review); presence and SHA binding stay `MACHINE`. This removes a reading conflict between §2 («flags, does not block») and the contract. Adopter impact: none until a repository activates Medium = 0 humans; no script or rule row changes.
