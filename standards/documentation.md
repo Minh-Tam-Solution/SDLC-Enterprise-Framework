@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: authors of documents, specs, ADRs and source files; tools that read them
-**Review by**: 2026-12-26
+**Review by**: 2027-01-02
 
 *Shortens:* the time to tell whether a document is current, who owns it, and which design a piece of code implements.
 
@@ -39,7 +39,7 @@ Directly under the title — five required fields, checked by gate DOC-2 ([`scri
 | `Status` | `DRAFT` · `ACTIVE` · `DEPRECATED` · `SUPERSEDED` ([`policies/artifact-lifecycle.md`](../policies/artifact-lifecycle.md)) | `DEPRECATED` and `SUPERSEDED` name the successor on the next line; `ARCHIVED` exists only under `archive/`, never on a live document |
 | `Owner` | who answers questions about it and keeps it true | a role or handle that exists today |
 | `Consumer` | who reads or runs it, and when | named; "everyone" is not a consumer |
-| `Review by` | ISO date by which the owner re-checks it | a passed date blocks (DOC-2); after review, move the date — do not bulk-bump it |
+| `Review by` | ISO date by which the owner re-checks it | a passed date blocks (DOC-2); after review, move the date — do not bulk-bump it. Interval by risk: at most 3 months for controls, 6 for standards, 12 for everything else. Stagger the dates so no week holds more reviews than the owner can do; a file that reaches its date unreviewed stays red until it is reviewed |
 
 **Optional:** `Version` — only for an artifact others depend on by version (a contract, a template consumed elsewhere). Otherwise git already versions the file, and a hand-kept number drifts. Do not add a `Last updated` field: git knows when the file changed, and a hand-kept date goes stale.
 

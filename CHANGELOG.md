@@ -5,7 +5,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: adopters choosing or pinning a release; maintainers writing release notes
-**Review by**: 2026-12-26
+**Review by**: 2027-02-13
 
 Full version history for v6.5.0 and earlier lives in
 [`archive/v6/CHANGELOG-v6.md`](archive/v6/CHANGELOG-v6.md), unmodified. This keeps the live
@@ -24,6 +24,7 @@ history remain readable.
 
 - Rule DOC-1 (doc count, ADVISORY, deadline 2026-10-25) removed from the rule register. It was past its deadline with a count above zero, so `check-rules.sh --block` (C21-4) was red on main. Since 2026-09-26 it has had no hard ceiling: the count was a smell nobody acted on. `check-doc-count.sh` stays as a tool. Source: the CEO, 03/11/2026, choice box in the @ceo SCB session (the options were written by @ceo SCB): «B: xoá dòng DOC-1».
 - EXPERIMENT (`controls/experiment-egm-spec-review-and-drift.md`): spec review mode in `sdlc-cross-review` (S1) and advisory rule DOC-3 `scripts/check-doc-cites.sh` (S2), from a study of google/elephant-goldfish-model. Adopter impact: none unless a repo registers DOC-3; nothing blocks.
+- SEF 7.2 PR2 (review dates, Tier 1): `standards/documentation.md` sets the review interval by risk (controls 3 months, standards 6, the rest 12) and asks for staggered dates. The 42 live docs that all shared `Review by: 2026-12-26` are restaggered by a dated plan of about four a week: the five `controls/` files and `standards/change-and-deployment.md`, `observability.md` and `security.md` keep 2026-12-26 and are reviewed first; the other 34 get dates from 2027-01-02 to 2027-02-27. No file is claimed reviewed by this change; a file that reaches its date unreviewed turns DOC-2 red, and the red is cleared by reviewing it, never by moving the date alone. Legacy forms (the `## Rules v7` heading and `rules-v7.md`, the `lop/lenh/ca_dot` header, the `--goc/--pham-vi/--scope/--chan` flags) are read until 8.0.0 instead of 2026-12-31, per «remove in a later MAJOR» (`policies/artifact-lifecycle.md`). Adopter impact: none; nothing that passed now fails.
 
 ## v7.1.2-alpha — 2026-10-21
 

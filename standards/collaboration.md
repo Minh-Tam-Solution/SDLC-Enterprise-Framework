@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: people and agents handing over or escalating work; whoever answers an escalation or records a decision
-**Review by**: 2026-12-26
+**Review by**: 2027-01-02
 
 *Shortens:* the time a receiver spends reconstructing what the sender knew — and the time an agent spends guessing at a decision that was never its to make.
 

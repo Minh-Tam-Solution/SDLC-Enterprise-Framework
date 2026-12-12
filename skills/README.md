@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: people and policy repos that install or distribute the skills; authors of a skill change
-**Review by**: 2026-12-26
+**Review by**: 2027-02-06
 
 *Shortens:* the time an agent needs to find the SEF file behind a rule, and the time a stale pointer survives.
 

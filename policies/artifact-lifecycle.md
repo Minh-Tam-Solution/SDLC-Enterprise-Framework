@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: maintainers changing or retiring an artifact; consuming repos that follow links into this one
-**Review by**: 2026-12-26
+**Review by**: 2027-01-16
 
 *Shortens:* the time from "this moved" to every consumer finding its new place, and the arguments about whether an old document still counts.
 

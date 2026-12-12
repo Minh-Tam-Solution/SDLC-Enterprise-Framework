@@ -4,7 +4,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: gate authors; maintainers of this repo's CI
-**Review by**: 2026-12-26
+**Review by**: 2027-02-13
 
 English kebab-case, verb-first names (see [CONTRIBUTING.md](../CONTRIBUTING.md)). The rule
 table (which script enforces what, and why) lives in [`controls/rule-contract.md`](../controls/rule-contract.md), not here.

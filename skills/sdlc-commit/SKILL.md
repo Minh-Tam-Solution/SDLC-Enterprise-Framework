@@ -9,7 +9,7 @@ description: Use when committing work in a repo that follows the SDLC Enterprise
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents committing or writing a PR description in a repo that follows SEF
-**Review by**: 2026-12-26
+**Review by**: 2027-02-06
 
 Paths are relative to the SEF root; find it with the `sdlc-framework` skill ("Find SEF"). This skill matches SEF version 7. The repo's own `CONTRIBUTING.md`, `AGENTS.md` or hooks win where they are stricter.
 
