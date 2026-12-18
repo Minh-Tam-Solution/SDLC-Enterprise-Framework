@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: readers of `archive/` asking where a v6 template went; authors harvesting into `templates/`
-**Review by**: 2026-12-26
+**Review by**: 2027-02-27
 
 Harvest rows whose first live successor is in `templates/`. Rules, outcome vocabulary and the index of all row files: [`MIGRATION-MAP.md`](../MIGRATION-MAP.md).
 

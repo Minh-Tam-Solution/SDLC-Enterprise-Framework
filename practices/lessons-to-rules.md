@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: whoever closes an incident or proposes a rule
-**Review by**: 2026-12-26
+**Review by**: 2027-01-16
 
 *Shortens:* the second time the same incident happens. A lesson that does not reach a rule is paid for twice.
 

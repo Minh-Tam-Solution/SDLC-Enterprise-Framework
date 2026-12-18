@@ -4,7 +4,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: gate authors; maintainers of this repo's CI
-**Review by**: 2026-12-26
+**Review by**: 2027-02-13
 
 English kebab-case, verb-first names (see [CONTRIBUTING.md](../CONTRIBUTING.md)). The rule
 table (which script enforces what, and why) lives in [`controls/rule-contract.md`](../controls/rule-contract.md), not here.
@@ -25,7 +25,6 @@ Gate scripts follow the exit-code contract there: `0` pass · `1` cannot measure
 | `rule-no-new-secrets.sh` | Rule SECRET-1 (MACHINE) — no secret-shaped value in lines a change adds; `.secret-allowlist` holds dated debt; `--all` reports the whole tree. |
 | `check-migration-class.sh` | Rule MIG-1 (ADVISORY, `PRODUCT_CI`) — classifies migrations expand/contract from their statements; counts expand labels on contract migrations; prints `class=` for the deploy log. |
 | `check-decision-contract.py` | Rule DEC-1 (ADVISORY, `PRODUCT_CI`) — a decision function that code consumes is declared as a closed `choice` with `insufficient_evidence`, at REVIEW or ADVISORY, with the empty-state acceptance case and a positive control; `--run <cmd>` runs the cases. Sample in `fixtures/`. |
-| `check-doc-cites.sh` | Rule DOC-3 (ADVISORY, `PRODUCT_CI`) — `file:line` citations in `docs/*.md` point inside the cited file; anchored lines still hold their text; `--block` turns the count red. |
 | `selftest-all.sh` | Runs `--selftest` on every script here that supports it. |
 
 The v6 Python tools (`check_doc_headers.py`, `compliance_*_validator.py`, `quickstart_solo_setup.py`)

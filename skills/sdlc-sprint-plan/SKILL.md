@@ -9,7 +9,7 @@ description: Use when planning the next sprint, rewriting the repo's current spr
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents planning or closing a sprint; the sprint owner
-**Review by**: 2026-12-26
+**Review by**: 2027-02-06
 
 Paths are relative to the SEF root; find it with the `sdlc-framework` skill ("Find SEF"). No SEF ⇒ stop with `insufficient_evidence`. This skill matches SEF version 7.
 

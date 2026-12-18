@@ -3,7 +3,7 @@
 #   Counts tracked *.md files outside archive/ and templates/ (git index; untracked files do not count).
 #   ADVISORY above 40: prints a warning, exit 0. No hard ceiling since 2026-09-26: a count is a smell, not a
 #   health measure. What blocks is DOC-2 (scripts/check-doc-ownership.sh): every live doc names an owner, a
-#   consumer and a review-by date. Threshold published in controls/gates.md.
+#   consumer and a review-by date. A tool, not a gate: DOC-1 left the register (#69).
 #   Burn case: v6.x reached 189 live docs (502 with the archive); nobody could say which ones were still true.
 # Exit codes (controls/rule-contract.md): 0 pass · 1 cannot measure · 2 violation. Last stdout line is the label.
 # Usage: check-doc-count.sh [--root DIR] [--selftest]

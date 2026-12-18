@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: developers creating a repo; tools that read another repo's docs
-**Review by**: 2026-12-26
+**Review by**: 2027-01-09
 
 *Shortens:* the time a newcomer — person or agent — needs to find the current sprint, the last decision and the running state of a repo. Every repo answers those three questions in the same place.
 

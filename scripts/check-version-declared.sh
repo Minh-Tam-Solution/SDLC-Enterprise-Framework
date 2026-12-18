@@ -24,7 +24,7 @@ BLOCK=0; SELFTEST=0
 label() { echo "result=$1 gate=check-version-declared reason=$2"; }
 for a in "$@"; do case $a in
   --block) BLOCK=1;;
-  --chan) echo "DEPRECATED: --chan, use --block (removal 2026-12-31)" >&2; BLOCK=1;;
+  --chan) echo "DEPRECATED: --chan, use --block (removal in 8.0.0)" >&2; BLOCK=1;;
   --selftest) SELFTEST=1;;
   *) echo "CANNOT MEASURE: unknown argument $a"; label insufficient_evidence unknown_argument; exit 1;; esac; done
 

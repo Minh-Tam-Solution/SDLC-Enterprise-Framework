@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: organisations and repos adopting the framework
-**Review by**: 2026-12-26
+**Review by**: 2027-01-16
 
 *Shortens:* onboarding to "clone and open the CLI", and policy changes to one PR in one repo.
 
@@ -25,7 +25,7 @@ One repo holds the policy. Product repos consume it. Derivation runs one way: **
 |---|---|
 | `projects.yaml` | each product repo: tier scheme, declared metadata, [risk-floor](../controls/risk-floor-paths.md) paths and data classes |
 | `tiers.yaml` | tier definitions and model/agent lanes allowed per tier |
-| `rules.md` | the rule table for product scope (heading `## Rule register`; `rules-v7.md` with `## Rules v7` is read until 2026-12-31) (format: [`rule-contract`](../controls/rule-contract.md)) |
+| `rules.md` | the rule table for product scope (heading `## Rule register`; `rules-v7.md` with `## Rules v7` is read until 8.0.0) (format: [`rule-contract`](../controls/rule-contract.md)) |
 | `souls/` | hats — role files a person or agent wears per product (see [`context-and-hats`](../ai-engineering/context-and-hats.md)) |
 | `gates/` | gate scripts for `PRODUCT_CI` and `RUNTIME_PROBE` |
 | `adapters/gen.sh` | generates vendor files for each CLI you actually use; byte-identical on two runs |

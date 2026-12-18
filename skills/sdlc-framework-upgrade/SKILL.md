@@ -9,7 +9,7 @@ description: Use when a repository should adopt the current SDLC Enterprise Fram
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents planning SEF adoption in a repository; the repo owner who approves the plan
-**Review by**: 2026-12-26
+**Review by**: 2027-02-06
 
 Paths are relative to the SEF root; find it with the `sdlc-framework` skill ("Find SEF"). No SEF ⇒ stop with `insufficient_evidence`. This skill matches SEF version 7. What still applies from v6: `README.md` "What the framework is".
 
