@@ -4,7 +4,7 @@
 **SDLC Framework Version**: 7.0.0
 **Owner**: @dttai71
 **Consumer**: authors of `AGENTS.md`, PREAMBLE and hat files
-**Review by**: 2026-12-26
+**Review by**: 2027-01-16
 **Verified against**: Claude Code docs as of 2026-09-25 (current to v2.1.281) · Qwen Code 0.22.x docs and source.
 Tools change how they load context. When either one ships a change to memory, imports, skills or subagents, check this page again.
 **Replaces**: `03-AI-GOVERNANCE/05-Context-Management.md` (v6.x), which taught the loading mechanism wrong:
@@ -80,7 +80,6 @@ Planning separates finding out from changing things: the agent reads and asks fi
 - **A plan names** the files and interfaces it changes, what is out of scope, the check that proves it works end to end, and, on the risk floor, how it is rolled back. A plan that does not end in a runnable check is a wish.
 - **On the risk floor, a person settles the plan before code is written;** elsewhere the agent proceeds after intent confirmation (below).
 - **A plan is not evidence that the code follows it.** Agents drift from long plans and specs; the reviewer, in a fresh context, checks the diff against the plan, and change outside it is a finding. v6 had the generating agent validate its own output against the plan; that is self-grading.
-- **Experiment:** a plan that met the first bullet may be read by a fresh-context reviewer before code (`skills/sdlc-cross-review/SKILL.md` "Spec review mode").
 
 ## Hats
 

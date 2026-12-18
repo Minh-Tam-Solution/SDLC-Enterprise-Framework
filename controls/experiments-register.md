@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @cto SCB
 **Consumer**: the CEO; maintainers of the [rule register](rule-contract.md)
-**Review by**: 2026-12-01
+**Review by**: 2026-12-14
 
 *Shortens:* an experiment or an `ADVISORY` row that reaches its date and is neither adopted nor dropped. Origin: CEO
 2026-11-04 (@cto SCB session): experiments for DevKit and SEF must be checked periodically to decide on official adoption.
@@ -19,7 +19,7 @@ MTS-DevKit keeps its own register in `experiments/REGISTER.md` of that repo.
 date **with `count` > 0**, and runs `cmd` only for `FRAMEWORK_REPO` rows. Measured 2026-11-04 at `0d4abdb`:
 `advisory=6 on_time=3 overdue=0 other_scope=3`, `result=pass` — yet **5 of the 6 rows are past their date**
 (C21-5 2026-10-09, MIG-1 and NAME-1 2026-10-26, SKILL-1 2026-10-27, DEC-1 2026-11-02). A past date with `count=0`
-still needs a decision ([`rule-contract.md`](rule-contract.md) §4: promote to `REVIEW` or delete); nothing asks for it.
+still needs a decision ([`rule-contract.md`](rule-contract.md) §3: promote to `REVIEW` or delete); nothing asks for it.
 
 ## Weekly pass (Monday, @cto SCB)
 
@@ -39,8 +39,8 @@ still needs a decision ([`rule-contract.md`](rule-contract.md) §4: promote to `
 | NAME-1 | ADVISORY row | 2026-10-26 | `bash scripts/rule-no-version-in-names.sh` `count=` | **PAST DATE** | 2026-11-04: found past date |
 | SKILL-1 | ADVISORY row | 2026-10-27 | `bash scripts/check-skill-citations.sh` `count=` | **PAST DATE** | 2026-11-04: found past date |
 | DEC-1 | ADVISORY row | 2026-11-02 | `python3 scripts/check-decision-contract.py` `count=` | **PAST DATE** | 2026-11-04: found past date |
-| DOC-3 | ADVISORY row | 2026-12-01 | `bash scripts/check-doc-cites.sh` `count=` | open | — |
-| EGM S1, S2 | experiment ([`experiment-egm-spec-review-and-drift.md`](experiment-egm-spec-review-and-drift.md)) | 2026-12-01 | as written in that file | open | — |
+| DOC-3 | ADVISORY row | 2026-12-01 | `bash scripts/check-doc-cites.sh` `count=` | **DROPPED** 2026-12-12 | 2026-12-12: no repo registered DOC-3 and no run of `check-doc-cites.sh` outside this repo's selftest was found (Bflow2, KIP, Mdm, MTClaw, Osin, MTS-DevKit origin/main and their PRs); precision never measured. Row and script removed; the text stays in git history at `0d4abdb` |
+| EGM S1, S2 | experiment (`controls/experiment-egm-spec-review-and-drift.md`, removed; see `0d4abdb`) | 2026-12-01 | as written in that file | **DROPPED** 2026-12-12 | 2026-12-12: not exercised by 2026-12-01, no evidence of value: no review or PR used «Spec review mode» in the repos above, so the S1 signal (specs changed after the first code commit, before vs after) has no «after» period. Skill section, experiment file and the plan-before-code pointer removed |
 
 ## Proposed follow-up (not in this change)
 

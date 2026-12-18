@@ -9,7 +9,7 @@ description: Use when someone asks what the SDLC Enterprise Framework (SEF) requ
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents answering a question about SEF; the other sdlc-* skills, through "Find SEF"
-**Review by**: 2026-12-26
+**Review by**: 2027-01-30
 
 This skill matches SEF version 7. It holds pointers, not rules: every count, name, threshold and exit code is read from the SEF file at the time of the question ([`skills/README.md`](../README.md#what-these-are)).
 
@@ -39,7 +39,7 @@ SEF is the repository `github.com/Minh-Tam-Solution/SDLC-Enterprise-Framework`. 
 | How a gate script must behave: exit codes, last line, self-test | `controls/rule-contract.md` §1 · `controls/gates.md` "Contract" |
 | When a gate may block, and on what measured rate it climbs | `controls/gates.md` "The ladder" · `controls/rule-contract.md` "Entering at MACHINE directly" |
 | What a gate needs before its result counts (these are not the stage gates) | `controls/gates.md` "G1–G4" |
-| Whose approval counts | `controls/gates.md` "Approver independence" · `adoption/adoption.md` "Agent identity" |
+| Whose approval counts | `controls/review-and-ci-evidence.md` "Engineering authorization contract" · `controls/gates.md` "Approver independence" · `adoption/adoption.md` "Agent identity" |
 | How a repo adopts SEF: policy repo, adapters, pinning, CI | `adoption/adoption.md` "Policy repo pattern" |
 | How an incident becomes a rule | `practices/lessons-to-rules.md` "The path" |
 | Whether an artifact should exist at all | `core/constitution.md` "Demand before surface" |

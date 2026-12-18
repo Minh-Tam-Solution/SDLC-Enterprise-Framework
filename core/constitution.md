@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: anyone proposing a rule, gate, tool or document
-**Review by**: 2026-12-26
+**Review by**: 2027-01-09
 
 ## The first rule
 

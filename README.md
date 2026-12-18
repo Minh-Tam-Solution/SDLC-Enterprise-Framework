@@ -7,7 +7,7 @@ Latest release: v7.1.2-alpha · Main: Unreleased · Release status: ALPHA
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: first-time readers and teams deciding whether to adopt the framework
-**Review by**: 2026-12-26
+**Review by**: 2027-01-23
 
 > Who reads this: anyone deciding whether to adopt the framework, or opening this repo for the first time.
 > When: before anything else. It takes ten minutes; the layout and reading order are at the end of this page.
@@ -24,7 +24,7 @@ Version 7 is the framework's second generation: rebuilt, not upgraded. The first
 6. A rule without a command is reference material, not a rule.
 7. Gates default to ADVISORY with a counter and a deadline, and climb only on measured rates. A narrow control against irreversible harm may enter MACHINE directly — only under the exception contract in [`controls/rule-contract.md`](controls/rule-contract.md#entering-at-machine-directly).
 8. Incidents flow back into rules through one path ([`lessons-to-rules`](practices/lessons-to-rules.md)).
-9. The framework gates itself in CI: doc count, rule tables, version declarations.
+9. The framework gates itself in CI: rule tables, doc ownership, version declarations.
 10. Promise: fewer rules, more of them enforced. Every section says what it shortens.
 
 ## The four assets you own

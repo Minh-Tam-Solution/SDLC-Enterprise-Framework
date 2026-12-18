@@ -42,10 +42,44 @@ It does not remove any of the paths above.
 ## Rule
 
 A diff touching any path on the floor needs human review by an approver who is not the author
-or the author's operator ([`gates`](gates.md)), plus independent re-derivation of any headline
+or the author's operator ([`gates`](gates.md#approver-independence)), plus independent re-derivation of any headline
 number in it. A model review may add evidence, never replace that human: the change-level
 contract is in [`review-and-ci-evidence.md`](review-and-ci-evidence.md#engineering-authorization-contract). This floor sits **below** model routing: routing decides who does the work; the
 floor decides the minimum verification the work gets.
+
+In a solo organization that human is a **named outside approver**, declared in the governance
+record. No solo equivalent and no AI review replaces this human ([`tiers`](tiers.md#solo-vs-small-team-is-a-measured-state)).
+
+## Recorded independence exception
+
+When the only available approver for a floor change, or for a High (irreversible-tier) change, is
+also the operator, the organization **MAY** declare an exception; its scope may cover both, under
+the same controls. Outside a valid exception, a High change with no independent human fails closed. It is a **reduced-independence path, distinct from a compliant approval**, and is
+**never** counted as compliance with the floor; it is accepted with its residual risk.
+
+- **Granted in advance** by a named authority, in a protected governance record (on the floor,
+  under a ruleset), with its scope (repositories and floor classes), reason, expiry, residual risk
+  and the evidence it rests on. The authority is someone other than the operator where such a
+  person exists; where the operator is the organization's top authority, the grant is still made
+  in advance and outside any change it covers. Names and deadlines live there, never in SEF.
+- **One independent sign-off per grant:** the PR that creates, widens or extends an exception needs,
+  before merge, the approval at its head of the named second human (the post-merge reviewer) as
+  well as the granting authority's. This is per grant, not per use.
+- **Never self-granted or self-extended:** a change the exception covers cannot create, widen or
+  extend it. An expired exception, a change outside its scope, or an overdue post-merge review
+  **blocks** the merge.
+- **Accepted only by** the human-approval gate, for floor paths and High changes in its scope. Every other required
+  check (CI on the head, secret scan, security check, AI reviews) still applies unchanged.
+- **Before merge, all of:** the approval at the head SHA ([`review-and-ci-evidence.md`](review-and-ci-evidence.md)),
+  and two AI review passes, both bound to that head, both returning **PASS**, from **distinct model
+  families verified from trusted evidence** (the resolved family recorded by CI). A missing pass, an
+  error, or any blocking finding ⇒ no merge.
+- **After merge:** a named second human reviews every change made under the exception within a declared deadline. This
+  is a detective control, not independence.
+- **Marked on each use:** `independence: reduced (exception <id>)` on the change, so uses can be counted.
+- **Ends** at its expiry, and on the reversal conditions the declaration names (for example a floor
+  incident traced to a marked change, or a missed post-merge review). From then on, the changes it
+  covered need an independent human before merge.
 
 ## Not in scope
 

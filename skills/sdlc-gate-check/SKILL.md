@@ -9,7 +9,7 @@ description: Use before asking someone to pass a stage gate (a decision point of
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: agents checking stage-gate readiness; the person who signs the gate
-**Review by**: 2026-12-26
+**Review by**: 2027-01-30
 
 Paths are relative to the SEF root; find it with the `sdlc-framework` skill ("Find SEF"). No SEF ⇒ stop with `insufficient_evidence`. This skill matches SEF version 7.
 

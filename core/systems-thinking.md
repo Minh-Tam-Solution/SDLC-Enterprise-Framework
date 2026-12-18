@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: incident reviewers; rule and gate authors; whoever designs how agents and people work
-**Review by**: 2026-12-26
+**Review by**: 2027-01-23
 
 *Shortens:* the number of times the same kind of failure comes back in a new form.
 

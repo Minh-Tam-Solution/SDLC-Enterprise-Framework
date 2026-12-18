@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: people and agents handing over or escalating work; whoever answers an escalation or records a decision
-**Review by**: 2026-12-26
+**Review by**: 2027-01-02
 
 *Shortens:* the time a receiver spends reconstructing what the sender knew — and the time an agent spends guessing at a decision that was never its to make.
 
@@ -45,7 +45,7 @@ Every task — a person's or an agent's — ends in exactly one of four statuses
 
 - **Decide at the lowest tier that holds the authority.** Escalate one tier up only when the question is outside the granted scope, the evidence cannot settle it, or the lower tier cannot be independent of the change. The tiers and who sits in each are declared by the active governance decision, not here.
 - **A question already answered by a decision record or this framework is not escalated;** point to the source. An escalation names what was tried, the options and the cost of waiting (see `NEEDS_DECISION`, above).
-- **The authority to merge is set by the change level** ([`controls/review-and-ci-evidence.md`](../controls/review-and-ci-evidence.md#engineering-authorization-contract)); escalating does not raise a change's level, and a person above does not re-approve what a lower tier already authorized for the same SHA and scope.
+- **The authority to merge is set by the change level** ([`controls/review-and-ci-evidence.md`](../controls/review-and-ci-evidence.md#engineering-authorization-contract)); escalating does not raise a change's level. A **scope authorization** (the goal, the paths, the risk class) is given once, by whoever holds that authority; a **revision approval** is given fresh at every head ([revision approval](../controls/review-and-ci-evidence.md#revision-approval)), and a scope authorization never stands in for it. A change that widens the scope or raises the risk class needs a new scope authorization. A person above does not re-approve what was already approved for the same SHA and scope ([`tiers.md`](../controls/tiers.md#merge-and-production-authorization)).
 
 ## Decisions
 
