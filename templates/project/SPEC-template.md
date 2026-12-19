@@ -50,3 +50,5 @@ related_specs: []
 ## Open questions
 
 <each with who can answer it; one that needs a person's choice is a NEEDS_DECISION>
+
+<A question the design cannot proceed without is written where it applies, in the bracketed form `[NEEDS CLARIFICATION: <question> — <who answers>]`, at most 5 per document. While one is open the spec is not ready for its stage 02 design review; answering it means replacing the marker with the answer or a link to the decision. Pattern adapted from GitHub spec-kit `clarify` (MIT); an adopter's checker, MTS-DevKit `gates/check-design-gap.py` (#254), found ≥ 3 real gaps on two repos before this marker was added here.>
