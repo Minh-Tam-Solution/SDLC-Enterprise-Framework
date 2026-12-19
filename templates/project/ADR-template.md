@@ -32,3 +32,7 @@ supersedes: null
 | Alternative | Why rejected |
 |---|---|
 | <option> | <reason> |
+
+## Open questions
+
+<none, or each as `[NEEDS CLARIFICATION: <question> — <who answers>]`, at most 5. While one is open the ADR is not ready for its stage 02 design review; the same marker may also sit in the section it concerns. See SPEC-template.md, Open questions.>
