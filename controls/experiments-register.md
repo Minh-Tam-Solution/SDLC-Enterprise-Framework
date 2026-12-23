@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @cto SCB
 **Consumer**: the CEO; maintainers of the [rule register](rule-contract.md)
-**Review by**: 2026-12-21
+**Review by**: 2027-01-04
 
 *Shortens:* an experiment or an `ADVISORY` row that reaches its date and is neither adopted nor dropped. Origin: CEO
 2026-11-04 (@cto SCB session): experiments for DevKit and SEF must be checked periodically to decide on official adoption.
@@ -41,6 +41,8 @@ still needs a decision ([`rule-contract.md`](rule-contract.md) §3: promote to `
 | DEC-1 | ADVISORY row | 2026-11-02 | `python3 scripts/check-decision-contract.py` `count=` | **PAST DATE — DECISION PROPOSED** | 2026-11-04: found past date · 2026-12-18 pass (@cto SCB, `ec8e4f9`): `count=0 files=1`, `result=pass`. Proposal **ADOPT**: clean on its one file. Sent to the CEO's list |
 | DOC-3 | ADVISORY row | 2026-12-01 | `bash scripts/check-doc-cites.sh` `count=` | **DROPPED** 2026-12-12 | 2026-12-12: no repo registered DOC-3 and no run of `check-doc-cites.sh` outside this repo's selftest was found (Bflow2, KIP, Mdm, MTClaw, Osin, MTS-DevKit origin/main and their PRs); precision never measured. Row and script removed; the text stays in git history at `0d4abdb` |
 | EGM S1, S2 | experiment (`controls/experiment-egm-spec-review-and-drift.md`, removed; see `0d4abdb`) | 2026-12-01 | as written in that file | **DROPPED** 2026-12-12 | 2026-12-12: not exercised by 2026-12-01, no evidence of value: no review or PR used «Spec review mode» in the repos above, so the S1 signal (specs changed after the first code commit, before vs after) has no «after» period. Skill section, experiment file and the plan-before-code pointer removed |
+
+2026-12-23 pass (@cto SCB): the five commands above give the same counts; the proposals of 2026-12-18 still wait for a decision.
 
 ## Proposed follow-up (not in this change)
 

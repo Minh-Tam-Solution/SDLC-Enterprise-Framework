@@ -43,7 +43,7 @@ Directly under the title — five required fields, checked by gate DOC-2 ([`scri
 
 **Optional:** `Version` — only for an artifact others depend on by version (a contract, a template consumed elsewhere). Otherwise git already versions the file, and a hand-kept number drifts. Do not add a `Last updated` field: git knows when the file changed, and a hand-kept date goes stale.
 
-A status field is a claim, not a measurement. When a document says *what is running*, it names the command or probe that shows it; otherwise `Review by` is the claim's expiry date.
+A status field is a claim, not a measurement. A statement about production (live, pilot running, deployed) carries the command that measured it and the date it ran; without both, it is not written.
 
 ## Front matter: two schemas, chosen by document kind
 
@@ -76,7 +76,6 @@ A spec says what a change must do, for whom and why, and the design choices it r
 - **Name the non-goals:** things a reader could reasonably expect this change to do and that it deliberately will not. Put each assumption and constraint in the context section; each one is something that would change the design if it were false.
 - **Requirements are testable.** A behaviour gets at least one Given / When / Then scenario ([`testing.md`](testing.md#tests-prove-requirements)). A requirement that is not a behaviour (latency, size, retention) is a number plus the way it is measured; putting it into Given / When / Then adds words, not testability. Where a spec uses MUST, SHOULD or MAY, they mean what RFC 2119 says, and only in capitals (RFC 8174).
 - **Open questions are written down, not guessed away.** A question only a person can settle is a `NEEDS_DECISION` ([`collaboration.md`](collaboration.md#how-a-task-ends)). When code shows the design was wrong before release, update the spec in the same PR.
-- **Not kept from v6:** Given / When / Then required for every requirement and the RFC 2119 words banned as ambiguous (the RFC defines MUST and SHALL as the same absolute requirement); at least five acceptance criteria; a readability-score gate; fifteen required front-matter fields; one section per tier inside a spec; a phased implementation plan inside the spec; priority and complexity on every requirement.
 
 ## Header of a source file
 
@@ -109,14 +108,12 @@ Every fact — a contract, a schema, a status, a setting, a number — has **one
 
 - *Burn case:* a team's "current sprint" read differently in four documents; three sprints closed without the documents moving (a 27-day lag), and untangling the direction took two weeks. The lesson recorded then still holds: one source is useless if nothing notices when the others diverge.
 - *Burn case:* a duplicate-file hook excluded a folder name that did not match the real home, so it counted the one legitimate file as a duplicate and would have blocked every commit containing it. Nobody had run it red and green ([`gates.md`](../controls/gates.md), G3). A duplicate check needs a planted copy that must fail and the real home that must pass.
-- **Not kept from v6:** context "zones" ranked by authority, "higher authority wins" conflict rules, freshness timers and a context-refresh service, symlinks as the default, a fixed canonical path per artifact type, "never commit a generated copy". None enter the rule register; each candidate above climbs through [`lessons-to-rules.md`](../practices/lessons-to-rules.md).
 
 ## Diagrams
 
 - **A diagram is text in the repository,** in a syntax the code host renders or a build step turns into an image (the rendered image is a derived file, [one home per fact](#one-home-per-fact)). It is reviewed in the PR that changes what it shows, and updated in that PR, not on a schedule.
 - **Pick the level for the reader:** system context (the system, its users and neighbours), containers (deployable units and data stores), components inside one container. Code-level diagrams are generated or skipped; they go stale first.
 - **Every diagram has** a title naming its type and scope, a key for its notation, and a label on every element (what it is, what it does) and every line (what flows, and between deployable units the protocol).
-- **Not kept from v6:** Unicode box drawing as the default format, HTML slide decks as documentation, a version, date, evidence id and approval block on each diagram (git holds those, as for a [source-file header](#header-of-a-source-file)), monthly refresh of timelines.
 
 ## Archived documents
 

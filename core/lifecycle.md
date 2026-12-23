@@ -30,7 +30,8 @@ A **product** covers all ten questions, in proportion to its risk. A **change** 
 | 08 | COLLABORATE | Is the team working together effectively? | `docs/08-collaborate/` | none — runs throughout |
 | 09 | GOVERN | Is it compliant and still worth running? | `docs/09-govern/` | G4 onwards, recurring |
 
-- **Stages are not a waterfall.** Code is written from stage 02 onwards; a bug fix may touch 04–06 in one day. The stages say *which question a document answers*, not *when* it may be written.
+- **Stages are not a waterfall.** Code is written from stage 02 onwards; a bug fix may touch 04–06 in one day.
+- **A design goes at most one slice ahead of the code.** A slice is the smallest change a user can use end to end. In a product repo, a document PR not tied to a slice being built is not opened; a record of what happened (deploy, incident, decision) is not a design. A regulated, security or money design is complete for its own slice before that slice's code.
 - **Stage gates are decision points; [`gates.md`](../controls/gates.md) gates are scripts.** A stage gate is passed when its evidence exists and, where the tier requires it, the right person has signed. Every piece of evidence that a script can check should be checked by one.
 - Folder layout, required files per tier and naming: [`project-structure.md`](../standards/project-structure.md) and [`documentation.md`](../standards/documentation.md).
 
@@ -42,7 +43,7 @@ A **product** covers all ten questions, in proportion to its risk. A **change** 
 |---|---|---|
 | 00 | problem statement · business case (who pays, what it saves or earns) · evidence the problem exists (user interviews, tickets, numbers) | personas · alternatives considered and rejected, with reasons |
 | 01 | requirements with acceptance criteria · scope in/out · first API or data sketch | data model · legal and data-residency check · non-functional targets with numbers |
-| 02 | ADRs for every decision that is expensive to reverse · one architecture diagram | security architecture · risk-floor paths declared ([`risk-floor-paths.md`](../controls/risk-floor-paths.md)) |
+| 02 | ADRs for every decision that is expensive to reverse · one architecture diagram · for a design that touches a schema: someone checked every existing table, column, permission and function it names against the merged migrations and code, with file:line, before it is called ready to sign (a text review by another model is not enough) | security architecture · risk-floor paths declared ([`risk-floor-paths.md`](../controls/risk-floor-paths.md)) |
 | 03 | skip if there are no integrations; otherwise the contract of each external call | contract tests · failure behaviour of each dependency written down |
 | 04 | code merged · tests for the changed behaviour · README runs as written | CI green on the merge commit · fresh-context review artifact bound to the commit ([`tiers.md`](../controls/tiers.md)) |
 | 05 | unit tests pass · one smoke test against a real environment | integration + end-to-end tests · performance measured, not estimated |

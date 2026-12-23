@@ -23,7 +23,7 @@ Ask and wait only if the brief is ambiguous or the project tier is high. Put the
 ## Long-running work
 - Checkpoint after each phase, before retrying a failed step, and when context passes ~70% of budget.
 - A checkpoint holds: plan · done · open · blockers · decisions (each with its source) · next action. Record state, not history.
-- Before `/clear` or compaction, the checkpoint must already be in a file the next executor can read. Losing context must not lose state.
+- Before the context is cleared or compacted, the checkpoint must already be in a file the next executor can read. Losing context must not lose state.
 
 ## Execution
 Branch from the up-to-date default branch. Stage files by path, never everything at once. Read a file before you edit it. If an output is under half the size of what it replaces, stop: content is being lost.

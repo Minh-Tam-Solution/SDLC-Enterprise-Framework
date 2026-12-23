@@ -21,6 +21,17 @@ Risk-floor paths and who must approve them are in [`controls/risk-floor-paths.md
 - **Where tenant isolation is not written down, an agent stops and asks.** It does not pick an isolation scheme.
 - **Collect and keep only the personal data the feature needs**, for as long as it needs it; the retention period is a decision, written down.
 
+## In a pull request
+
+A pull request that touches money, permissions, login, tenant isolation or personal data **MUST** state four things, each filled in or "not applicable" with the reason:
+
+- who can reach it;
+- the evidence that another tenant is refused (the test's name);
+- which personal data it handles;
+- the scan result with its command, or that no scan ran.
+
+The adopter's CI checks that the answers are present (this repository ships no such check); the reviewer checks that they are true. This adds no approval step.
+
 ## Authentication
 
 - **Passwords follow current guidance:** at least 15 characters when the password is the only factor (8 with a second factor), checked against a list of known-compromised passwords, no composition rules, no forced periodic change without evidence of compromise.
@@ -105,6 +116,7 @@ Each enters through [`practices/lessons-to-rules.md`](../practices/lessons-to-ru
 | pinned CI actions, read-only default token | workflow lint |
 | denial tests exist | a 403 test per route with an object id |
 | no mocks or skips in security tests | scan of auth test files, with a planted positive control |
+| security answers present | the four answers in the PR body when a path in those classes changed |
 | threat model on risk-floor changes | a link in the PR when a risk-floor path changed |
 | data class enforced | every path an agent may read maps to a class; a planted `restricted` file and a planted `no-ai` file stay unreadable to a test agent through every route it has: the file-read tool **and** the shell |
 | tool inventory | every credential or connection that production systems grant lists a tool with a named, still-active owner |

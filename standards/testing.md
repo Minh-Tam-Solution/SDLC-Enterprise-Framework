@@ -44,7 +44,7 @@ Agents optimise for a passing run, and asking them not to game it barely helps. 
 
 - **Deleting a test, adding a skip marker or weakening an assertion needs an independent review and a written reason.** When a requirement really changed, the old test is changed or removed — but CI flags every such edit, and a test-file change inside a "fix" gets its own look.
 - **Protect test and scoring code.** Changes to eval sets, fixtures that define "correct", and test harness code are reviewed like production code.
-- **For risk-floor behaviour, show the test fails against the behaviour before the change and passes after it,** as CI runs of the changed tests against the base source and the head ([fail-first](../controls/review-and-ci-evidence.md#ci-is-the-oracle)). Commit order is not the requirement: squashing and rebasing are fine.
+- **For a bug fix and for risk-floor behaviour, show the test fails against the behaviour before the change and passes after it,** with the evidence the fail-first rule asks for ([fail-first](../controls/review-and-ci-evidence.md#ci-is-the-oracle)). Commit order is not the requirement: squashing and rebasing are fine.
 - **Features whose behaviour comes from a model are evaluated in levels:** cheap assertions on every change; graded evals against the eval set ([`core/constitution.md`](../core/constitution.md)) on a set cadence; comparisons in production only after significant changes. Expensive evals run behind an explicit switch and a budget, not on every commit. Keep reading real traces.
 
 ## Prove Before Claim

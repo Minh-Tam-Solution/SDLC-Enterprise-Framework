@@ -57,7 +57,7 @@ No enforcement, no evidence and no decision value ⇒ not in v7. Question 4 is m
 |---|---|---|
 | **Bounded price to learn** | give agents autonomy where a mistake is cheap; write the ceiling of the price before you pay it; every price paid becomes a burn case | waiting for approval on low-risk work |
 | **Not seen ≠ absent. Green ≠ measured.** | a negative result needs a positive control; a gate needs an output for "cannot measure" | time spent trusting clean-looking zeros |
-| **The owner's account is not an exception; an agent in my session is not me.** | owners pass the same gates; an agent acting with an owner's credential is not an owner's approval | the audit you do after a self-approved change |
+| **One way of working for everyone. The owner's account is not an exception; an agent in my session is not me.** | no exception for a person or a project: what is needed is enforced and taught, what is not needed is removed for all; owners pass the same gates; an agent acting with an owner's credential is not an owner's approval | the audit you do after a self-approved change |
 | **Do, try, fail, fix** | start at the lowest step with a counter; let failure be cheap and leave a trace (burn case → selftest); kill criteria say "failed" in numbers | big design up front |
 | **Proportional to risk** | the right process is sized to the risk of the artefact, not to the organisation | ritual on sandboxes |
 | **Docs follow traces** | documentation is generated from PRs, CI and evidence, not written ahead of the work | docs that nobody reads and nothing checks |
