@@ -46,7 +46,7 @@ Tools change how they load context. When either one ships a change to memory, im
 ### Tier 3: session boundary
 
 - Start a fresh session (or clear the context) between unrelated tasks, and after you have corrected the agent more than twice on the same thing.
-- **Before clearing or compacting the context, write a handoff artifact.** Record state, not history:
+- **Before leaving a session unfinished, or clearing or compacting its context, write a handoff artifact.** Record state, not history:
   - decisions, each with its source
   - done
   - open

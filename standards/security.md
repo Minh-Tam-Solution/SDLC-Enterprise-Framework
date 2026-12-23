@@ -30,7 +30,7 @@ A pull request that touches money, permissions, login, tenant isolation or perso
 - which personal data it handles;
 - the scan result with its command, or that no scan ran.
 
-A machine checks that the answers are present; the reviewer checks that they are true. This adds no approval step.
+The adopter's CI checks that the answers are present (this repository ships no such check); the reviewer checks that they are true. This adds no approval step.
 
 ## Authentication
 
