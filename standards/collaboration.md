@@ -29,7 +29,7 @@ Every task — a person's or an agent's — ends in exactly one of four statuses
 
 | Status | Means | Carries | Then |
 |---|---|---|---|
-| `DONE` | acceptance criteria met | what changed and the evidence | the tier's gates and review |
+| `DONE` | acceptance criteria met | what changed; what the author did as a user, step by step, and what they saw (no screen: the real command or API call and its output); what was not checked | the tier's gates and review |
 | `DONE_WITH_CONCERNS` | criteria met, with risks the author would not sign alone | each concern with a severity; the follow-up proposed | a person acknowledges the concerns before it counts as done |
 | `BLOCKED` | cannot go on until someone *acts*: access, a credential, a broken dependency or environment | what blocks, who can unblock it, the suggested next step, partial progress | stop and hand over |
 | `NEEDS_DECISION` | can go on only after a *choice* or information that belongs to a person: an ambiguous requirement, several valid approaches with lasting consequences, an action outside the granted scope | the question, two or three options with their trade-offs, a recommendation, what waiting costs | stop that line of work; continue anything not blocked by it |
@@ -56,7 +56,6 @@ Every task — a person's or an agent's — ends in exactly one of four statuses
 - **A decision names who decided, when, and where** (a link to the PR, issue or message). "The owner decided X", carried over from another session without that source, is a proposal.
 - **A replaced decision stays,** marked superseded with a link to its successor. It is never rewritten.
 - **The answer to a `NEEDS_DECISION`** is a decision record when it binds future work, and a line in the PR or issue when it does not.
-- **Not kept from v6:** ADR review by two named job titles within 48 hours (signing follows the tier, [`lifecycle`](../core/lifecycle.md#who-signs-a-stage-gate)); the context file as the home of the version, sprint history and test count (state is written once, [`documentation.md`](documentation.md#one-home-per-fact)); "shipped" meaning pushed to the main branch with a passing build (merging is the stage 04 exit; shipped is a deploy, stage gate G4 in [`lifecycle`](../core/lifecycle.md#ten-stages-one-question-each)).
 
 ## Roles for one to a few people
 

@@ -45,8 +45,8 @@ Tools change how they load context. When either one ships a change to memory, im
 
 ### Tier 3: session boundary
 
-- Use `/clear` between unrelated tasks, and after you have corrected the agent more than twice on the same thing.
-- **Before `/clear`, write a handoff artifact.** Record state, not history:
+- Start a fresh session (or clear the context) between unrelated tasks, and after you have corrected the agent more than twice on the same thing.
+- **Before clearing or compacting the context, write a handoff artifact.** Record state, not history:
   - decisions, each with its source
   - done
   - open
@@ -83,14 +83,19 @@ Planning separates finding out from changing things: the agent reads and asks fi
 
 ## Hats
 
-A hat is a role an agent works in. **v1 has four hats:**
+A hat is a role an agent works in: a separate context, not a person. One person may hold several, but the author never reviews their own change, and no hat approves on a person's behalf. **There are seven hats:**
 
-- `fullstack`: the default
-- `reviewer`
-- `tester`
-- `architect`
+| Hat | Decides or proposes | Hands over | Never |
+|---|---|---|---|
+| `pm` | proposes scope and order; decides which questions need an answer first | problem, user, acceptance criteria, what is out of scope, open questions | writes code or accepts its own proposal |
+| `architect` | proposes the approach where it is expensive to reverse | interfaces and files that change, precedent in the code, rollback, a runnable check | decides what to build or approves its own design |
+| `fullstack` (default) | decides how the code is written, inside the agreed scope | the change, its tests, commands with output, what was not checked | widens the scope or adds a dependency on its own |
+| `tester` | decides what to test and whether each criterion passes | criterion-to-test table, defects with steps to reproduce | edits product code or declares a release ready |
+| `reviewer` | proposes a typed verdict (below) | findings with line and evidence | edits the code it reviews |
+| `security` | decides the severity of each finding; proposes safe, not yet or insufficient evidence | findings, and the [security answers](../standards/security.md#in-a-pull-request) checked against the code | accepts a risk or opens a secret |
+| `devops` | decides ready or not ready, from the [deploy evidence](../standards/change-and-deployment.md#before-a-deploy) | deploy record: commit, health check, rollback method | chooses what ships; rolls back automatically after a migration |
 
-Every other role stays in a catalog. Promote one only when it has a named consumer, a real use case and a different tool set.
+The same cards serve any vendor's agent; an adapter maps them to the tool. **A card that does not reduce defects in a measured trial is dropped.** A new one needs a named consumer and a real use case.
 
 | | Session hat | Subagent hat |
 |---|---|---|
