@@ -36,7 +36,7 @@ Approval, deploy log, timed rollback, provenance and break-glass are defined in 
 ## Before a deploy
 
 - **Declare rollback triggers with thresholds before the deploy** — e.g. error rate, p95 latency, a broken critical function, a security defect, a severe user report. A probe compares the post-deploy numbers with them.
-- **Before an irreversible action, the person ordering it reads production itself, not a file.**
+- **An irreversible action starts from a read of production, not of a file.** Whoever prepares it runs the read and gives the approver the command, its output and the time.
 - **Prove recoverability before a state-changing deploy.** A restore has been timed recently enough to trust ([`core/lifecycle.md`](../core/lifecycle.md), stage 06). A contract or unknown migration also needs a restorable checkpoint taken for it and a runbook. No restore record means "cannot measure", not "fine".
 - **The ticket for a production deploy MUST also answer for security:** known critical and high findings, each with who accepted it and until when; no secret in the image or the repository; who and what can reach the service; when a backup was last restored and how long it took; when the rollback was last tested; whether it carries a migration, which rules out automatic rollback ([Schema and data](#schema-and-data)). An answer nobody measured says "not measured".
 - **A change to infrastructure or deploy behaviour updates the deploy guide and runbooks in the same change.**
