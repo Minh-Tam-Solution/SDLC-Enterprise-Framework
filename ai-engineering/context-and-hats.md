@@ -59,6 +59,12 @@ Tools change how they load context. When either one ships a change to memory, im
 
 An agent fixing and re-testing works in a bounded loop: after a configured number of attempts (three is a sensible default) it stops and hands over with what it found, instead of retrying until something passes. The limit is agent policy, set in the policy repo per tier, not a testing rule.
 
+- **Stop early when the same failure returns after a fix.** The cause is not understood; another attempt spends budget and teaches nothing.
+- **A retry never lowers the bar.** It does not weaken, skip or remove a test, a check, a permission or an acceptance criterion in order to pass. A refusal by a permission or a policy check is a stop, not a failure to retry.
+- **No unattended retry where a repeat can do harm:** production, writes to real data, money, personal data, and anything that leaves the organisation. There a failed step stops the run ([`tiers.md`](../controls/tiers.md#two-axes)).
+- **Unknown is not failed.** When the answer to a deploy, a merge or a sent message is lost, read the real state first, then decide. If the state cannot be read, stop.
+- **Each attempt leaves one line:** what failed, what changed, the result.
+
 ## Briefing an agent
 
 The brief is the task handed to an agent. Intent confirmation (below) says why; the brief says what, where, and how to know it is done.
