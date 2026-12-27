@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: gate authors; this repo's CI; product CI
-**Review by**: 2026-12-26
+**Review by**: 2027-02-26
 
 *Shortens:* the time between a bad change and someone noticing. And the gates people learn to ignore.
 

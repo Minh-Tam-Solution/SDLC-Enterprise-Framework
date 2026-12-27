@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: product repos declaring risk-floor paths; the risk-floor review gate
-**Review by**: 2026-12-26
+**Review by**: 2027-03-26
 
 *Shortens:* the argument about whether a small-looking diff needs a human. The path answers it.
 
@@ -34,8 +34,8 @@ and a model's confidence in its own output is not evidence here. It feeds `chang
 Also on the floor wherever they appear (not path-bound): IAM configuration, production config,
 destructive SQL (`DROP`, or `DELETE` / `TRUNCATE` without a scoping `WHERE`), and the files that grant
 exceptions to a gate — the approvers file and `.secret-allowlist`: whoever can edit an exception can
-switch the gate off. These files, with the CI definitions, are the *gate files* class: they have their own
-code owner ([`review-and-ci-evidence.md`](review-and-ci-evidence.md#human-approvals-by-change-level)).
+switch the gate off. They belong to the *gate files* class, which has its own code owner; the definition is in one
+place ([`review-and-ci-evidence.md`](review-and-ci-evidence.md#human-approvals-by-change-level)).
 
 A repo **adds** its own paths in the policy repo's `projects.yaml` ([`adoption`](../adoption/adoption.md)).
 It does not remove any of the paths above.

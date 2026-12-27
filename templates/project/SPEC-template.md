@@ -37,7 +37,7 @@ related_specs: []
 
 ## Design decisions
 
-<links to ADRs; do not copy them. For the choices made here and in no ADR, at most eight rows; one row per choice a reader could have made differently>
+<links to ADRs; do not copy them. For the choices made here and in no ADR, one row per choice a reader could have made differently. At most eight rows: the ninth is a sign that a choice belongs in an ADR, linked here>
 
 | Decision | Alternative rejected | Why |
 |---|---|---|

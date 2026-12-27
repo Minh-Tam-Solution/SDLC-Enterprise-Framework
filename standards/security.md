@@ -7,7 +7,7 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: developers and agents building products; reviewers of risk-floor changes; whoever maintains CI
-**Review by**: 2026-12-26
+**Review by**: 2027-04-23
 
 *Shortens:* the time a vulnerability lives between being written and being caught — and the blast radius when a credential or an agent is misused.
 
