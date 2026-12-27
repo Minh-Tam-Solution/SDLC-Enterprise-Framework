@@ -7,11 +7,11 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: developers and agents running services; whoever is on duty; incident reviewers
-**Review by**: 2026-12-26
+**Review by**: 2027-04-23
 
 *Shortens:* the time from something breaking to someone knowing — and from knowing to users being safe.
 
-What stage 07 must show by tier is in [`core/lifecycle.md`](../core/lifecycle.md); incident records, `price_paid` and `rule_ref` are in [`practices/lessons-to-rules.md`](../practices/lessons-to-rules.md); the deploy log and rollback rule are in [`controls/gates.md`](../controls/gates.md). Every service with real users has at least the stage-07 minimum: an uptime check and error logs someone reads.
+What stage 07 must show by tier is in [`core/lifecycle.md`](../core/lifecycle.md); incident records and `rule_ref` are in [`practices/lessons-to-rules.md`](../practices/lessons-to-rules.md); `price_paid` is in [`controls/tiers.md`](../controls/tiers.md); the deploy log and rollback rule are in [`controls/gates.md`](../controls/gates.md). Every service with real users has at least the stage-07 minimum: an uptime check and error logs someone reads.
 
 ## Signals
 

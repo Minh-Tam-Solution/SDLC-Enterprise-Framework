@@ -4,7 +4,7 @@
 **SDLC Framework Version**: 7.0.0
 **Owner**: @dttai71
 **Consumer**: rule and gate authors; `scripts/check-rules.sh`
-**Review by**: 2026-12-26
+**Review by**: 2027-02-26
 **Status**: ACTIVE
 **Date**: 2026-09-25
 

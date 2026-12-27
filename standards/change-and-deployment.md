@@ -7,11 +7,11 @@
 **Status**: ACTIVE
 **Owner**: @dttai71
 **Consumer**: developers and agents shipping changes; whoever is on duty when a deploy fails
-**Review by**: 2026-12-26
+**Review by**: 2027-04-23
 
 *Shortens:* the time from a merged change to users having it, and the time from a bad deploy to users being safe again.
 
-Approval, deploy log, timed rollback, provenance and break-glass are defined in [`controls/tiers.md`](../controls/tiers.md) and [`controls/gates.md`](../controls/gates.md). This standard says how to change safely inside those rules; it does not repeat them.
+Approval, deploy log, timed rollback, provenance and break-glass are defined in [`controls/tiers.md`](../controls/tiers.md) and [`controls/gates.md`](../controls/gates.md); revision approval is in [`controls/review-and-ci-evidence.md`](../controls/review-and-ci-evidence.md#revision-approval). This standard says how to change safely inside those rules; it does not repeat them.
 
 ## Small changes, short branches
 
