@@ -34,7 +34,8 @@ and a model's confidence in its own output is not evidence here. It feeds `chang
 Also on the floor wherever they appear (not path-bound): IAM configuration, production config,
 destructive SQL (`DROP`, or `DELETE` / `TRUNCATE` without a scoping `WHERE`), and the files that grant
 exceptions to a gate — the approvers file and `.secret-allowlist`: whoever can edit an exception can
-switch the gate off.
+switch the gate off. These files, with the CI definitions, are the *gate files* class: they have their own
+code owner ([`review-and-ci-evidence.md`](review-and-ci-evidence.md#human-approvals-by-change-level)).
 
 A repo **adds** its own paths in the policy repo's `projects.yaml` ([`adoption`](../adoption/adoption.md)).
 It does not remove any of the paths above.

@@ -37,7 +37,11 @@ related_specs: []
 
 ## Design decisions
 
-<links to ADRs; do not copy them>
+<links to ADRs; do not copy them. For the choices made here and in no ADR, at most eight rows; one row per choice a reader could have made differently>
+
+| Decision | Alternative rejected | Why |
+|---|---|---|
+| <what was chosen> | <the best other option> | <the fact or limit that decided it> |
 
 ## Technical specification
 
